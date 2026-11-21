@@ -82,7 +82,7 @@ require("mini.statusline").setup({
 
 -- min.nvim {{{
 require("min").setup({
-	flavor = "monokai",
+	flavor = "kanagawa",
 	transparent = true,
 	contrast = "low",
 	theme = "dark",
