@@ -36,7 +36,7 @@ require("md-pdf").setup({
 -- markdown-preview {{{
 require("markdown-preview").setup({
 	theme = "dark",
-	browser = { "chromium", "--new-window" },
+	browser = { "brave", "--new-window" },
 	preview_options = {
 		sync_scroll_type = "top",
 		front_matter = "panel",
