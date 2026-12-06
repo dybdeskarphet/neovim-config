@@ -183,8 +183,11 @@ end
 local function lint_todo_markdown(bufnr)
 	local lines = vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)
 	local enabled = false
-	for i = 1, math.min(5, #lines) do
-		if lines[i]:match("<!%-%-%s*lint:%s*todo%s*%-%->") then
+	local in_code_scan = false
+	for _, line in ipairs(lines) do
+		if line:match("^%s*```") then
+			in_code_scan = not in_code_scan
+		elseif not in_code_scan and line:match("^%s*<!%-%-%s*lint:%s*todo%s*%-%->%s*$") then
 			enabled = true
 			break
 		end
