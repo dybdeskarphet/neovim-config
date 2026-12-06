@@ -30,7 +30,6 @@ ts.install({
 	"tsx",
 	"sql",
 	"c_sharp",
-	"todotxt",
 	"corn",
 })
 -- }}}

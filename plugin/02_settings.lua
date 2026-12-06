@@ -97,13 +97,9 @@ diag.config({
 -- Set filetype with extension {{{
 vim.filetype.add({
 	filename = {
-		["todo.txt"] = "todotxt",
-		["done.txt"] = "todotxt",
-		["report.txt"] = "todotxt",
 		["dunstrc"] = "dosini",
 	},
 	pattern = {
-		[".*%.todo%.txt"] = "todotxt",
 		[".*.rasi"] = "rasi",
 		[".*/hypr/.*%.conf"] = "hyprlang",
 		[".*prompt.*%.txt"] = "markdown",
