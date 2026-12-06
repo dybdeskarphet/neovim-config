@@ -168,4 +168,106 @@ nm("<leader>mc", function()
 end, "Convert markdown file to PDF")
 -- }}}
 
+-- Todo markdown linter {{{
+local todo_lint_ns = vim.api.nvim_create_namespace("todo_markdown_lint")
+
+local function is_valid_date(str)
+	local y, m, d = str:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)$")
+	if not y then
+		return false
+	end
+	local mn, dn = tonumber(m), tonumber(d)
+	return mn >= 1 and mn <= 12 and dn >= 1 and dn <= 31
+end
+
+local function lint_todo_markdown(bufnr)
+	local lines = vim.api.nvim_buf_get_lines(bufnr, 0, -1, false)
+	local enabled = false
+	for i = 1, math.min(5, #lines) do
+		if lines[i]:match("<!%-%-%s*lint:%s*todo%s*%-%->") then
+			enabled = true
+			break
+		end
+	end
+
+	if not enabled then
+		vim.diagnostic.set(todo_lint_ns, bufnr, {})
+		return
+	end
+
+	local diags = {}
+	local in_code = false
+
+	for idx, line in ipairs(lines) do
+		if line:match("^%s*```") then
+			in_code = not in_code
+		elseif not in_code then
+			local rest, col
+			local cb_end = line:match("^%- %[[ xX%?%-]%]%s*()")
+			if cb_end then
+				rest = line:sub(cb_end)
+				col = cb_end - 1
+			else
+				local b_end = line:match("^%- ()")
+				if b_end then
+					rest = line:sub(b_end)
+					col = b_end - 1
+				end
+			end
+
+			if rest ~= nil then
+				local topic, after_topic = rest:match("^%*%*%(([^%(%)]+)%)%*%*(.*)$")
+				if not topic or vim.trim(topic) == "" then
+					table.insert(diags, {
+						lnum = idx - 1,
+						col = col,
+						severity = vim.diagnostic.severity.ERROR,
+						source = "todo-lint",
+						message = "add topic: **(topic)**",
+					})
+				else
+					local after_date = after_topic
+					local until_col, until_val, tail = after_topic:match("^%s+()%*%*%(until%s*([^%)]*)%)%*%*(.*)$")
+					if until_val ~= nil then
+						if not is_valid_date(vim.trim(until_val)) then
+							table.insert(diags, {
+								lnum = idx - 1,
+								col = col + (#rest - #after_topic) + until_col - 1,
+								severity = vim.diagnostic.severity.ERROR,
+								source = "todo-lint",
+								message = "invalid until date (use YYYY-MM-DD)",
+							})
+						end
+						after_date = tail
+					end
+
+					if vim.trim(after_date) == "" then
+						table.insert(diags, {
+							lnum = idx - 1,
+							col = col,
+							severity = vim.diagnostic.severity.ERROR,
+							source = "todo-lint",
+							message = "missing task body",
+						})
+					end
+				end
+			end
+		end
+	end
+
+	vim.diagnostic.set(todo_lint_ns, bufnr, diags)
+end
+
+local cur_buf = vim.api.nvim_get_current_buf()
+local todo_lint_group = vim.api.nvim_create_augroup("TodoMarkdownLint_" .. cur_buf, { clear = true })
+vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave", "TextChanged" }, {
+	group = todo_lint_group,
+	buffer = cur_buf,
+	callback = function(ev)
+		lint_todo_markdown(ev.buf)
+	end,
+})
+lint_todo_markdown(cur_buf)
+-- }}}
+
 -- vim: fdm=marker fdl=0
