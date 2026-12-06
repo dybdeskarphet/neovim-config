@@ -1,16 +1,16 @@
 {
-  "Topic parantheses": {
+  "Topic tag": {
     "prefix": "topic",
     "body": [
-      "(**$1**)"
+      "**($1)** $0"
     ],
-    "description": "Insert topic"
+    "description": "Insert topic tag"
   },
-  "Due tag": {
-    "prefix": "due",
+  "Until tag": {
+    "prefix": "until",
     "body": [
-      "**due:**$1"
+      "**(until ${1:$CURRENT_YEAR}-${2:$CURRENT_MONTH}-${3:$CURRENT_DATE})** $0"
     ],
-    "description": "Insert due tag"
+    "description": "Insert until date tag (YYYY-MM-DD)"
   }
 }
