@@ -26,6 +26,8 @@ require("md-pdf").setup({
 	pandoc_user_args = {
 		"--metadata-file",
 		vim.fn.stdpath("config") .. "/pandoc/typst.yaml",
+		"--lua-filter",
+		vim.fn.stdpath("config") .. "/pandoc/mermaid.lua",
 	},
 	preview_cmd = function()
 		return "zathura"
