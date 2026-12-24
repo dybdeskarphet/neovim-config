@@ -187,6 +187,8 @@ later(function()
 			{ mode = "n", keys = "<leader>r", desc = "+REPL" },
 			{ mode = "n", keys = "<leader>tg", desc = "+Git Pick" },
 			{ mode = "n", keys = "<leader>l", desc = "+LSP commands" },
+			{ mode = "n", keys = "<leader>a", desc = "+AI" },
+			{ mode = "x", keys = "<leader>a", desc = "+AI" },
 			clue.gen_clues.square_brackets(),
 			clue.gen_clues.builtin_completion(),
 			clue.gen_clues.g(),

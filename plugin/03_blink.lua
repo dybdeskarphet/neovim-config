@@ -38,7 +38,15 @@ later(function()
 		},
 		sources = {
 			default = { "snippets", "lsp", "path", "buffer", "env" },
+			per_filetype = {
+				codecompanion = { "codecompanion" },
+			},
 			providers = {
+				codecompanion = {
+					name = "CodeCompanion",
+					module = "codecompanion.providers.completion.blink",
+					enabled = true,
+				},
 				env = {
 					name = "Env",
 					module = "blink-cmp-env",
