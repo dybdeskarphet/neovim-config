@@ -13,11 +13,12 @@ later(function()
 		return nil
 	end
 
-	local db_file = get_first_local_db()
-	local sql_cmd = { "sqlite3" }
-
-	if db_file then
-		table.insert(sql_cmd, db_file)
+	local function sql_cmd()
+		local db_file = get_first_local_db()
+		if db_file then
+			return { "sqlite3", db_file }
+		end
+		return { "sqlite3" }
 	end
 	-- }}}
 	-- Setup {{{2
