@@ -12,6 +12,18 @@ let
   ];
 in
 {
+  viAlias = mkOption {
+    type = types.bool;
+    default = false;
+    description = "Symlink `vi` to the wrapped `nvim` binary.";
+  };
+
+  vimAlias = mkOption {
+    type = types.bool;
+    default = false;
+    description = "Symlink `vim` to the wrapped `nvim` binary.";
+  };
+
   browser = mkOption {
     type = types.str;
     default = "brave --new-window";

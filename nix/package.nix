@@ -191,6 +191,7 @@ let
   # }}}
 in
 pkgs.wrapNeovimUnstable pkgs.neovim-unwrapped {
+  inherit (cfg) viAlias vimAlias;
   plugins = plugins ++ [ configPkg ];
   wrapperArgs = [
     "--prefix"
