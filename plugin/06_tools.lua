@@ -1,9 +1,3 @@
--- Initialize plugins {{{
-add({
-	gh("lervag/vimtex"),
-})
--- }}}
-
 -- vimtex {{{
 g.vimtex_view_method = "zathura"
 g.vimtex_view_general_viewer = "zathura"
@@ -11,15 +5,6 @@ g.vimtex_compiler_method = "latexrun"
 -- }}}
 
 later(function()
-	-- Initialize plugins {{{
-	add({
-		"https://git.sr.ht/~nedia/auto-save.nvim",
-		gh("brenoprata10/nvim-highlight-colors"),
-		gh("nvim-lua/plenary.nvim"),
-		gh("mikavilpas/yazi.nvim"),
-	})
-	-- }}}
-
 	-- auto nohlsearch {{{
 	cmd.packadd("nohlsearch")
 	-- }}}

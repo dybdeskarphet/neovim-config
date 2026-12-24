@@ -1,7 +1,3 @@
--- Initialize plugins {{{
-add({ gh("dybdeskarphet/min.nvim") })
--- }}}
-
 -- mini.starter {{{
 local starter = require("mini.starter")
 starter.setup({
@@ -145,13 +141,6 @@ require("vim._core.ui2").enable({
 
 -- Run later {{{1
 later(function()
-	-- Initialize plugins {{{
-	add({
-		gh("nvim-treesitter/nvim-treesitter"),
-		gh("MeanderingProgrammer/render-markdown.nvim"),
-	})
-	-- }}}
-
 	-- render-markdown.nvim {{{
 	require("render-markdown").setup({
 		file_types = { "markdown", "codecompanion" },

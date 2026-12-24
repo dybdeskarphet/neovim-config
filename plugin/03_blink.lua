@@ -1,15 +1,4 @@
 later(function()
-	-- Initialize plugins {{{
-	add({
-		gh("rafamadriz/friendly-snippets"),
-		gh("bydlw98/blink-cmp-env"),
-		{
-			src = gh("saghen/blink.cmp"),
-			version = ver("1.9"),
-		},
-	})
-	-- }}}
-
 	-- mini.icons {{{
 	require("mini.icons").setup()
 	MiniIcons.mock_nvim_web_devicons()

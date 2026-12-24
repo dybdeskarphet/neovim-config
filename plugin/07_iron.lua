@@ -1,8 +1,4 @@
 later(function()
-	-- Initialize plugins {{{
-	add({ gh("Vigemus/iron.nvim") })
-	-- }}}
-
 	-- iron.nvim {{{1
 	-- SQL REPL command with database finder {{{2
 	local function get_first_local_db()

@@ -1,27 +1,6 @@
 if not vim.g._markdown_plugins_loaded then
 	vim.g._markdown_plugins_loaded = true
 
-	-- Initialize plugins {{{
-	local pack_group = vim.api.nvim_create_augroup("MarkdownPreviewPack", { clear = true })
-	vim.api.nvim_create_autocmd("PackChanged", {
-		group = pack_group,
-		callback = function(ev)
-			local data = ev.data
-			if data.spec.name == "markdown-preview.nvim" and data.kind ~= "delete" then
-				local cmd = vim.fn.has("win32") == 1 and { "cmd.exe", "/c", "install.cmd" } or { "./install.sh" }
-				vim.system(cmd, { cwd = data.path .. "/app" }):wait()
-			end
-		end,
-	})
-
-	add({
-		gh("nvim-treesitter/nvim-treesitter"),
-		gh("arminveres/md-pdf.nvim"),
-		gh("Myzel394/easytables.nvim"),
-		gh("sammaji/markdown-preview.nvim"),
-	})
-	-- }}}
-
 	-- md-pdf.nvim {{{
 	require("md-pdf").setup({
 		pdf_engine = "typst",

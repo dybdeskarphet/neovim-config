@@ -1,15 +1,4 @@
 later(function()
-	-- Initialize plugins {{{
-	add({
-		gh("rafamadriz/friendly-snippets"),
-		gh("stevearc/conform.nvim"),
-		gh("mason-org/mason.nvim"),
-		gh("neovim/nvim-lspconfig"),
-		gh("mason-org/mason-lspconfig.nvim"),
-		gh("kosayoda/nvim-lightbulb"),
-	})
-	-- }}}
-
 	-- Custom LSP configurations {{{1
 	-- basedpyright {{{2
 	vim.lsp.config("basedpyright", {
@@ -130,7 +119,6 @@ later(function()
 			},
 		},
 	})
-	vim.lsp.enable("nixd")
 	-- }}}
 
 	-- taplo {{{2
@@ -198,57 +186,27 @@ later(function()
 
 	-- }}}
 
-	-- Mason {{{1
-	-- Plugin configuration {{{2
-	require("mason").setup()
-	require("mason-lspconfig").setup({
-		ensure_installed = {
-			"lua_ls",
-			"fish_lsp",
-			"tailwindcss",
-			"basedpyright",
-			"rust_analyzer",
-			"marksman",
-			"jsonls",
-			"ts_ls",
-			"cssls",
-			"bashls",
-			"texlab",
-			"hyprls",
-			"yamlls",
-			"csharp_ls",
-			"taplo",
-			"tinymist",
-			"svelte",
-		},
-		automatic_enable = true,
+	-- Enable LSP servers {{{1
+	vim.lsp.enable({
+		"lua_ls",
+		"fish_lsp",
+		"tailwindcss",
+		"basedpyright",
+		"rust_analyzer",
+		"marksman",
+		"jsonls",
+		"ts_ls",
+		"cssls",
+		"bashls",
+		"texlab",
+		"hyprls",
+		"yamlls",
+		"csharp_ls",
+		"taplo",
+		"tinymist",
+		"svelte",
+		"nixd",
 	})
-	-- }}}
-	-- Tool installation {{{2
-	local other_packages =
-		{ "typstyle", "biome", "prettierd", "prettier", "stylua", "ruff", "eslint_d", "rustfmt", "shfmt", "nixfmt" }
-	local registry = require("mason-registry")
-	local function ensure_installed()
-		for _, tool in ipairs(other_packages) do
-			local ok, p = pcall(registry.get_package, tool)
-			if ok and not p:is_installed() then
-				p:install()
-			end
-		end
-	end
-	local needs_refresh = false
-	for _, tool in ipairs(other_packages) do
-		if not pcall(registry.get_package, tool) then
-			needs_refresh = true
-			break
-		end
-	end
-	if needs_refresh then
-		registry.refresh(ensure_installed)
-	else
-		ensure_installed()
-	end
-	-- }}}
 	-- }}}
 
 	-- conform.nvim {{{

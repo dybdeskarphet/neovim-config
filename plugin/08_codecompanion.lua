@@ -1,12 +1,4 @@
 later(function()
-	-- Initialize plugins {{{
-	add({
-		gh("nvim-lua/plenary.nvim"),
-		gh("nvim-treesitter/nvim-treesitter"),
-		gh("olimorris/codecompanion.nvim"),
-	})
-	-- }}}
-
 	-- codecompanion.nvim {{{
 	require("codecompanion").setup({
 		adapters = {
