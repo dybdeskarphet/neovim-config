@@ -8,9 +8,9 @@ if not vim.g._markdown_plugins_loaded then
 		toc = true,
 		pandoc_user_args = {
 			"--metadata-file",
-			vim.fn.stdpath("config") .. "/pandoc/typst.yaml",
+			vim.api.nvim_get_runtime_file("pandoc/typst.yaml", false)[1] or "",
 			"--lua-filter",
-			vim.fn.stdpath("config") .. "/pandoc/mermaid.lua",
+			vim.api.nvim_get_runtime_file("pandoc/mermaid.lua", false)[1] or "",
 		},
 		preview_cmd = function()
 			return "zathura"
