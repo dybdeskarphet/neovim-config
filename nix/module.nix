@@ -17,6 +17,11 @@ in
 {
   options.programs.neovim-config = optionDefs // {
     enable = lib.mkEnableOption "custom Neovim configuration";
+    defaultEditor = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      description = "Set Neovim as the default editor via the EDITOR environment variable.";
+    };
     package = lib.mkOption {
       type = lib.types.package;
       readOnly = true;
@@ -32,10 +37,14 @@ in
     if target == "home-manager" then
       {
         home.packages = [ cfg.package ];
+        home.sessionVariables = lib.mkIf cfg.defaultEditor {
+          EDITOR = "nvim";
+        };
       }
     else
       {
         environment.systemPackages = [ cfg.package ];
+        environment.sessionVariables.EDITOR = lib.mkIf cfg.defaultEditor (lib.mkOverride 900 "nvim");
       }
   );
 }
