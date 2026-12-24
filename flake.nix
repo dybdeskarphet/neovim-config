@@ -92,7 +92,10 @@
       apps = forAllSystems (system: {
         default = {
           type = "app";
-          program = "${self.packages.${system}.default}/bin/nvim";
+          program = nixpkgs.lib.getExe self.packages.${system}.default;
+          meta = {
+            description = "Standalone Nix-wrapped Neovim 0.13 configuration";
+          };
         };
       });
       # }}}
