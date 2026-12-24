@@ -20,8 +20,9 @@ Config.nm("<A-C-j>", "<cmd>resize -5<cr>", "Decrease the height of current windo
 -- }}}
 
 -- Spellcheck {{{
-Config.nm("<leader>Ss", "<cmd>set spell<cr>", "Enable Turkish spellcheck")
-Config.nm("<leader>Su", "<cmd>set nospell<cr>", "Disable Turkish spellcheck")
+local spelllang = Config.opts.locale.spelllang
+Config.nm("<leader>Ss", "<cmd>set spell<cr>", "Enable spellcheck (" .. spelllang .. ")")
+Config.nm("<leader>Su", "<cmd>set nospell<cr>", "Disable spellcheck (" .. spelllang .. ")")
 -- }}}
 
 -- Terminal {{{

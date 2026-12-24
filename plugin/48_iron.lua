@@ -21,34 +21,39 @@ Config.later(function()
 	local iron = require("iron.core")
 	local common = require("iron.fts.common")
 
+	local repl_definition = {
+		sql = {
+			command = sql_cmd,
+			block_dividers = { "-- @block", "--@block" },
+			format = function(lines)
+				local clean_lines = {}
+				for _, line in ipairs(lines) do
+					if not string.match(line, "^%s*%-%-%s*@block") then
+						table.insert(clean_lines, line)
+					end
+				end
+				return { table.concat(clean_lines, " ") .. "\r" }
+			end,
+		},
+		lua = {
+			command = { "luajit" },
+			block_dividers = { "-- %%", "--%%" },
+		},
+	}
+
+	if Config.opts.python_repl then
+		repl_definition.python = {
+			command = { "uv", "run", "ipython", "--no-autoindent" },
+			format = common.bracketed_paste_python,
+			block_dividers = { "# %%", "#%%" },
+			env = { PYTHON_BASIC_REPL = "1" },
+		}
+	end
+
 	iron.setup({
 		config = {
 			scratch_repl = true,
-			repl_definition = {
-				python = {
-					command = { "uv", "run", "ipython", "--no-autoindent" },
-					format = common.bracketed_paste_python,
-					block_dividers = { "# %%", "#%%" },
-					env = { PYTHON_BASIC_REPL = "1" },
-				},
-				sql = {
-					command = sql_cmd,
-					block_dividers = { "-- @block", "--@block" },
-					format = function(lines)
-						local clean_lines = {}
-						for _, line in ipairs(lines) do
-							if not string.match(line, "^%s*%-%-%s*@block") then
-								table.insert(clean_lines, line)
-							end
-						end
-						return { table.concat(clean_lines, " ") .. "\r" }
-					end,
-				},
-				lua = {
-					command = { "luajit" },
-					block_dividers = { "-- %%", "--%%" },
-				},
-			},
+			repl_definition = repl_definition,
 			repl_filetype = function(_, ft)
 				return ft
 			end,

@@ -1,6 +1,8 @@
 Config.later(function()
 	-- mini.icons {{{
-	require("mini.icons").setup()
+	require("mini.icons").setup({
+		style = Config.opts.nerd_font and "glyph" or "ascii",
+	})
 	MiniIcons.mock_nvim_web_devicons()
 	MiniIcons.tweak_lsp_kind()
 	-- }}}

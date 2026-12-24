@@ -1,6 +1,7 @@
 Config.later(function()
+	local nf = Config.opts.nerd_font
 	require("render-markdown").setup({
-		file_types = { "markdown", "codecompanion" },
+		file_types = Config.ai_enabled() and { "markdown", "codecompanion" } or { "markdown" },
 
 		-- Heading {{{
 		heading = {
@@ -41,7 +42,7 @@ Config.later(function()
 		-- Bullet {{{
 		bullet = {
 			enabled = true,
-			icons = { "", "", "", "" },
+			icons = nf and { "", "", "", "" } or { "*", "-", "+", ">" },
 			ordered_icons = function(ctx)
 				local value = vim.trim(ctx.value)
 				local index = tonumber(value:sub(1, #value - 1))
@@ -58,24 +59,24 @@ Config.later(function()
 			enabled = true,
 			position = "inline",
 			unchecked = {
-				icon = "󰄱 ",
+				icon = nf and "󰄱 " or "[ ] ",
 				highlight = "RenderMarkdownUnchecked",
 				scope_highlight = nil,
 			},
 			checked = {
-				icon = "󰱒 ",
+				icon = nf and "󰱒 " or "[x] ",
 				highlight = "RenderMarkdownChecked",
 			},
 			custom = {
 				todo = {
 					raw = "[-]",
-					rendered = "󰥔 ",
+					rendered = nf and "󰥔 " or "[-] ",
 					highlight = "String",
 					scope_highlight = nil,
 				},
 				none = {
 					raw = "[?]",
-					rendered = "󰟢 ",
+					rendered = nf and "󰟢 " or "[?] ",
 					highlight = "MinBlue",
 					scope_highlight = nil,
 				},
