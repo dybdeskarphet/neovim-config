@@ -42,13 +42,13 @@ require("nvim-ts-autotag").setup({
 -- TSCheck command {{{
 vim.api.nvim_create_user_command("TSCheck", function()
 	local is_active = tostring(vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()] ~= nil)
-	notify("Is TS Active: " .. is_active)
+	vim.notify("Is TS Active: " .. is_active)
 end, {})
 -- }}}
 
 -- TS Folding {{{
-go.foldmethod = "expr"
-go.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.go.foldmethod = "expr"
+vim.go.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 -- }}}
 
 -- Trigger Treesitter for already loaded buffers and set up folding {{{

@@ -34,9 +34,10 @@ if not vim.g._markdown_plugins_loaded then
 	-- }}}
 
 	-- Keybindings {{{
-	nm("<leader>mp", "<cmd>MarkdownPreview<CR>", "Preview markdown file")
-	nm("<leader>mt", "<cmd>RenderMarkdown toggle<CR>", "Toggle markdown rendering")
-	nm("<leader>mc", function()
+	local h = require("helpers")
+	h.nm("<leader>mp", "<cmd>MarkdownPreview<CR>", "Preview markdown file")
+	h.nm("<leader>mt", "<cmd>RenderMarkdown toggle<CR>", "Toggle markdown rendering")
+	h.nm("<leader>mc", function()
 		require("md-pdf").convert_md_to_pdf()
 	end, "Convert markdown file to PDF")
 	-- }}}

@@ -1,17 +1,19 @@
+local h = require("helpers")
+
 -- vimtex {{{
-g.vimtex_view_method = "zathura"
-g.vimtex_view_general_viewer = "zathura"
-g.vimtex_compiler_method = "latexrun"
+vim.g.vimtex_view_method = "zathura"
+vim.g.vimtex_view_general_viewer = "zathura"
+vim.g.vimtex_compiler_method = "latexrun"
 -- }}}
 
-later(function()
+h.later(function()
 	-- auto nohlsearch {{{
-	cmd.packadd("nohlsearch")
+	vim.cmd.packadd("nohlsearch")
 	-- }}}
 
 	-- mbbill/undotree {{{
-	cmd.packadd("nvim.undotree")
-	nm("<leader>u", function()
+	vim.cmd.packadd("nvim.undotree")
+	h.nm("<leader>u", function()
 		require("undotree").open({
 			command = math.floor(vim.api.nvim_win_get_width(0) / 3) .. "vnew",
 		})
@@ -58,28 +60,28 @@ later(function()
 		},
 	})
 	require("mini.extra").setup()
-	nm("<leader>b", function()
+	h.nm("<leader>b", function()
 		MiniPick.builtin.buffers()
 	end, "Buffers")
-	nm("<leader>tgb", function()
+	h.nm("<leader>tgb", function()
 		MiniExtra.pickers.git_branches()
 	end, "Git branches")
-	nm("<leader>tgo", function()
+	h.nm("<leader>tgo", function()
 		MiniExtra.pickers.git_files()
 	end, "Git files")
-	nm("<leader>to", function()
+	h.nm("<leader>to", function()
 		MiniPick.builtin.files()
 	end, "Smart find files")
-	nm("<leader>f", function()
+	h.nm("<leader>f", function()
 		MiniPick.builtin.files()
 	end, "Smart find files")
-	nm("<leader>tx", function()
+	h.nm("<leader>tx", function()
 		MiniExtra.pickers.diagnostic()
 	end, "Search diagnostics")
-	nm("<leader>tt", function()
+	h.nm("<leader>tt", function()
 		MiniPick.builtin.grep_live()
 	end, "Live grep")
-	nm("<leader>ty", function()
+	h.nm("<leader>ty", function()
 		MiniExtra.pickers.hipatterns()
 	end, "Find to-do marks")
 	-- }}}
@@ -200,20 +202,20 @@ later(function()
 	-- }}}
 
 	-- mini.notify, show history mapping {{{
-	nm("<leader>hn", MiniNotify.show_history, "Open history")
+	h.nm("<leader>hn", MiniNotify.show_history, "Open history")
 	vim.api.nvim_create_user_command("Messages", function()
 		local buf = vim.api.nvim_create_buf(false, true)
 
-		cmd("vsplit")
+		vim.cmd("vsplit")
 		vim.api.nvim_win_set_buf(0, buf)
 
-		local msgs = fn.execute("messages")
+		local msgs = vim.fn.execute("messages")
 		vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.split(msgs, "\n"))
 
 		vim.bo[buf].modifiable = false
-		map("n", "q", "<cmd>close<cr>", { buffer = buf, silent = true })
+		vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = buf, silent = true })
 	end, { desc = "Open messages" })
-	nm("<leader>hm", "<cmd>Messages<cr>", "Open messages")
+	h.nm("<leader>hm", "<cmd>Messages<cr>", "Open messages")
 	-- }}}
 end)
 

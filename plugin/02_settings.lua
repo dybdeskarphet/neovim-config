@@ -1,3 +1,5 @@
+local h = require("helpers")
+
 -- Disable comments on pressing Enter {{{
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "*",
@@ -8,74 +10,74 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 -- }}}
 
--- Leaader Key {{{
-g.mapleader = " "
-g.maplocalleader = ","
+-- Leader Key {{{
+vim.g.mapleader = " "
+vim.g.maplocalleader = ","
 -- }}}
 
--- Tabs  {{{
-opt.expandtab = true
-opt.shiftwidth = 2
-opt.tabstop = 2
+-- Tabs {{{
+vim.opt.expandtab = true
+vim.opt.shiftwidth = 2
+vim.opt.tabstop = 2
 -- }}}
 
 -- Folding {{{
-opt.foldlevelstart = 99
+vim.opt.foldlevelstart = 99
 -- }}}
 
 -- Clipboard {{{
-opt.clipboard = ""
-opt.fixeol = false
+vim.opt.clipboard = ""
+vim.opt.fixeol = false
 -- }}}
 
 -- Undo {{{
-opt.undofile = true
-local undodir = fn.expand("~/.cache/nvim_undo")
-if fn.isdirectory(undodir) == 0 then
-	fn.mkdir(undodir, "p")
+vim.opt.undofile = true
+local undodir = vim.fn.expand("~/.cache/nvim_undo")
+if vim.fn.isdirectory(undodir) == 0 then
+	vim.fn.mkdir(undodir, "p")
 end
-opt.undodir = undodir
+vim.opt.undodir = undodir
 -- }}}
 
 -- Searching {{{
-opt.hlsearch = true
-opt.incsearch = true
+vim.opt.hlsearch = true
+vim.opt.incsearch = true
 -- }}}
 
 -- Spellcheck {{{
-opt.spelllang = "tr"
+vim.opt.spelllang = "tr"
 -- }}}
 
 -- Search {{{
-opt.ignorecase = true
-opt.joinspaces = false
-opt.smartcase = true
-opt.showmatch = true
+vim.opt.ignorecase = true
+vim.opt.joinspaces = false
+vim.opt.smartcase = true
+vim.opt.showmatch = true
 -- }}}
 
 -- Window {{{
-opt.splitbelow = true
-opt.splitright = true
+vim.opt.splitbelow = true
+vim.opt.splitright = true
 -- }}}
 
 -- Wild Menu {{{
-opt.wildmenu = true
-opt.wildmode = "longest:full,full"
+vim.opt.wildmenu = true
+vim.opt.wildmode = "longest:full,full"
 -- }}}
 
 -- Themeing {{{
-opt.cursorline = true
-opt.number = true
-opt.relativenumber = true
-opt.termguicolors = true
+vim.opt.cursorline = true
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.termguicolors = true
 -- }}}
 
 -- <C-a>/<C-x> tweaks {{{
-opt.nf = "unsigned,bin,hex"
+vim.opt.nf = "unsigned,bin,hex"
 -- }}}
 
 -- Disable Plugin Maps {{{
-g.no_plugin_maps = true
+vim.g.no_plugin_maps = true
 -- }}}
 
 -- Diagnostics {{{
@@ -134,61 +136,61 @@ local disabled_built_ins = {
 	"matchit",
 }
 for _, plugin in pairs(disabled_built_ins) do
-	g["loaded_" .. plugin] = 1
+	vim.g["loaded_" .. plugin] = 1
 end
 -- }}}
 
 -- Mappings {{{1
 -- Global {{{2
-nm("<leader>w", "<c-w>", "Press Ctrl-W")
+h.nm("<leader>w", "<c-w>", "Press Ctrl-W")
 -- }}}
 -- Clipboard {{{2
-nm("<leader>p", '"+p', "Paste the clipboard after the cursor")
-nm("<leader>P", '"+P', "Paste the clipboard before the cursor")
-vm("<leader>p", '"+p', "Replace selection with clipboard")
-vm("<leader>P", '"+P', "Replace selection with clipboard")
-map({ "v", "n" }, "<leader>y", '"+y', { noremap = true, desc = "Use yank options with system clipboard" })
+h.nm("<leader>p", '"+p', "Paste the clipboard after the cursor")
+h.nm("<leader>P", '"+P', "Paste the clipboard before the cursor")
+h.vm("<leader>p", '"+p', "Replace selection with clipboard")
+h.vm("<leader>P", '"+P', "Replace selection with clipboard")
+vim.keymap.set({ "v", "n" }, "<leader>y", '"+y', { noremap = true, desc = "Use yank options with system clipboard" })
 -- }}}
 -- Window Management {{{2
-nm("<A-S-l>", "<cmd>wincmd L<cr>", "Move to far right")
-nm("<A-S-h>", "<cmd>wincmd H<cr>", "Move to far left")
-nm("<A-S-j>", "<cmd>wincmd J<cr>", "Move to far bottom")
-nm("<A-S-k>", "<cmd>wincmd K<cr>", "Move to far top")
-nm("<A-C-k>", "<cmd>resize +5<cr>", "Increase the height of current window")
-nm("<A-C-j>", "<cmd>resize -5<cr>", "Decrease the height of current window")
+h.nm("<A-S-l>", "<cmd>wincmd L<cr>", "Move to far right")
+h.nm("<A-S-h>", "<cmd>wincmd H<cr>", "Move to far left")
+h.nm("<A-S-j>", "<cmd>wincmd J<cr>", "Move to far bottom")
+h.nm("<A-S-k>", "<cmd>wincmd K<cr>", "Move to far top")
+h.nm("<A-C-k>", "<cmd>resize +5<cr>", "Increase the height of current window")
+h.nm("<A-C-j>", "<cmd>resize -5<cr>", "Decrease the height of current window")
 -- }}}
 -- Spellcheck {{{2
-nm("<leader>Ss", "<cmd>set spell<cr>", "Enable Turkish spellcheck")
-nm("<leader>Su", "<cmd>set nospell<cr>", "Disable Turkish spellcheck")
+h.nm("<leader>Ss", "<cmd>set spell<cr>", "Enable Turkish spellcheck")
+h.nm("<leader>Su", "<cmd>set nospell<cr>", "Disable Turkish spellcheck")
 -- }}}
 -- Open terminal {{{2
-nm("<leader>T", function()
-	cmd.vnew()
-	cmd.term()
-	cmd.wincmd("J")
+h.nm("<leader>T", function()
+	vim.cmd.vnew()
+	vim.cmd.term()
+	vim.cmd.wincmd("J")
 	vim.api.nvim_win_set_height(0, 10)
 end, "Open a terminal window")
-tm("<Esc>", "<C-\\><C-n>", "Exit terminal insert mode")
+h.tm("<Esc>", "<C-\\><C-n>", "Exit terminal insert mode")
 -- }}}
 -- Delete a buffer {{{2
-nm("<A-q>", function()
+h.nm("<A-q>", function()
 	require("mini.bufremove").delete()
 end, "Delete the buffer")
 -- }}}
 -- Move visual blocks {{{2
-vm("K", ":m '<-2<CR>gv=gv", "Move the visual block up")
-vm("J", ":m '>+1<CR>gv=gv", "Move the visual block down")
+h.vm("K", ":m '<-2<CR>gv=gv", "Move the visual block up")
+h.vm("J", ":m '>+1<CR>gv=gv", "Move the visual block down")
 -- }}}
 -- Mappings for convenience {{{2
-map("n", "<esc><esc>", ":noh<cr>", { noremap = true, silent = true, desc = "Clear highlights" })
+vim.keymap.set("n", "<esc><esc>", ":noh<cr>", { noremap = true, silent = true, desc = "Clear highlights" })
 -- }}}
 -- Create splits {{{2
-nm("<leader>\\", "<cmd>vsplit<cr>", "Create a vertical split")
-nm("<leader>-", "<cmd>split<cr>", "Create a horizontal split")
+h.nm("<leader>\\", "<cmd>vsplit<cr>", "Create a vertical split")
+h.nm("<leader>-", "<cmd>split<cr>", "Create a horizontal split")
 -- }}}
 -- Buffer movement {{{2
-nm("<A-l>", "<cmd>bn<cr>", "Focus on the next buffer")
-nm("<A-h>", "<cmd>bp<cr>", "Focus on the previous buffer")
+h.nm("<A-l>", "<cmd>bn<cr>", "Focus on the next buffer")
+h.nm("<A-h>", "<cmd>bp<cr>", "Focus on the previous buffer")
 -- }}}
 
 -- vim: fdm=marker fdl=0

@@ -1,4 +1,6 @@
-later(function()
+local h = require("helpers")
+
+h.later(function()
 	-- codecompanion.nvim {{{
 	require("codecompanion").setup({
 		adapters = {
@@ -90,11 +92,16 @@ later(function()
 	-- }}}
 
 	-- Keybindings {{{
-	nm("<leader>ac", "<cmd>CodeCompanionChat Toggle<cr>", "Toggle AI chat")
-	nm("<leader>aa", "<cmd>CodeCompanionActions<cr>", "AI actions")
-	vm("<leader>aa", "<cmd>CodeCompanionActions<cr>", "AI actions")
-	vm("<leader>aA", "<cmd>CodeCompanionChat Add<cr>", "Add selection to AI chat")
-	map({ "n", "v" }, "<leader>ai", "<cmd>CodeCompanion<cr>", { noremap = true, desc = "AI inline prompt (Copilot)" })
+	h.nm("<leader>ac", "<cmd>CodeCompanionChat Toggle<cr>", "Toggle AI chat")
+	h.nm("<leader>aa", "<cmd>CodeCompanionActions<cr>", "AI actions")
+	h.vm("<leader>aa", "<cmd>CodeCompanionActions<cr>", "AI actions")
+	h.vm("<leader>aA", "<cmd>CodeCompanionChat Add<cr>", "Add selection to AI chat")
+	vim.keymap.set(
+		{ "n", "v" },
+		"<leader>ai",
+		"<cmd>CodeCompanion<cr>",
+		{ noremap = true, desc = "AI inline prompt (Copilot)" }
+	)
 	-- }}}
 end)
 

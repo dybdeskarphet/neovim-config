@@ -1,4 +1,6 @@
-later(function()
+local h = require("helpers")
+
+h.later(function()
 	-- mini.icons {{{
 	require("mini.icons").setup()
 	MiniIcons.mock_nvim_web_devicons()

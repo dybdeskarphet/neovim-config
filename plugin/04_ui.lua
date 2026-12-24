@@ -1,3 +1,5 @@
+local h = require("helpers")
+
 -- mini.starter {{{
 local starter = require("mini.starter")
 starter.setup({
@@ -86,7 +88,7 @@ require("min").setup({
 		python = true,
 	},
 })
-cmd.colorscheme("min")
+vim.cmd.colorscheme("min")
 -- }}}
 
 -- ui2 {{{
@@ -140,7 +142,7 @@ require("vim._core.ui2").enable({
 -- }}}
 
 -- Run later {{{1
-later(function()
+h.later(function()
 	-- render-markdown.nvim {{{
 	require("render-markdown").setup({
 		file_types = { "markdown", "codecompanion" },
@@ -284,8 +286,8 @@ later(function()
 				pattern = "due:%d%d%d%d%-%d%d%-%d%d",
 				group = function(_, match)
 					local today = os.date("%Y-%m-%d")
-					local today_ts = toEpoch(today)
-					local match_ts = toEpoch(match:match("due:(%d%d%d%d%-%d%d%-%d%d)"))
+					local today_ts = h.to_epoch(today)
+					local match_ts = h.to_epoch(match:match("due:(%d%d%d%d%-%d%d%-%d%d)"))
 
 					if match == "due:" .. today then
 						return "MiniHipatternsDueToday"

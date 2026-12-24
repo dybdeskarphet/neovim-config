@@ -1,4 +1,6 @@
-later(function()
+local h = require("helpers")
+
+h.later(function()
 	-- Custom LSP configurations {{{1
 	-- basedpyright {{{2
 	vim.lsp.config("basedpyright", {
@@ -239,7 +241,7 @@ later(function()
 			},
 		},
 		format_on_save = function(bufnr)
-			if g.disable_autoformat or vim.b[bufnr].disable_autoformat then
+			if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
 				return
 			end
 			return { timeout_ms = 2000, lsp_format = "fallback" }
@@ -250,11 +252,11 @@ later(function()
 	-- Mappings {{{
 	vim.api.nvim_create_user_command("FormatDisable", function(args)
 		if args.bang then
-			b.disable_autoformat = true
-			notify("Disabled autoformat for current buffer")
+			vim.b.disable_autoformat = true
+			vim.notify("Disabled autoformat for current buffer")
 		else
-			g.disable_autoformat = true
-			notify("Disabled autoformat globally")
+			vim.g.disable_autoformat = true
+			vim.notify("Disabled autoformat globally")
 		end
 	end, {
 		desc = "Disable autoformat-on-save",
@@ -262,67 +264,67 @@ later(function()
 	})
 	vim.api.nvim_create_user_command("FormatEnable", function(args)
 		if args.bang then
-			b.disable_autoformat = false
-			notify("Enabled autoformat for current buffer")
+			vim.b.disable_autoformat = false
+			vim.notify("Enabled autoformat for current buffer")
 		else
-			b.disable_autoformat = false
-			g.disable_autoformat = false
-			notify("Enabled autoformat globally")
+			vim.b.disable_autoformat = false
+			vim.g.disable_autoformat = false
+			vim.notify("Enabled autoformat globally")
 		end
 	end, {
 		desc = "Re-enable autoformat-on-save",
 		bang = true,
 	})
-	nm("<leader>lfe", "<cmd>FormatEnable!<cr>", "Enable formatting (buffer)")
-	nm("<leader>lfd", "<cmd>FormatDisable!<cr>", "Disable formatting (buffer)")
+	h.nm("<leader>lfe", "<cmd>FormatEnable!<cr>", "Enable formatting (buffer)")
+	h.nm("<leader>lfd", "<cmd>FormatDisable!<cr>", "Disable formatting (buffer)")
 
-	nm("<leader>F", function()
+	h.nm("<leader>F", function()
 		require("conform").format({ bufnr = vim.api.nvim_get_current_buf() })
 	end, "Format the buffer")
-	nm("<leader>x", function()
+	h.nm("<leader>x", function()
 		MiniExtra.pickers.diagnostic()
 	end, "Diagnostics picker")
-	nm("<leader>X", vim.diagnostic.setloclist, "Diagnostics loclist")
+	h.nm("<leader>X", vim.diagnostic.setloclist, "Diagnostics loclist")
 
 	local lsp = vim.lsp
 
-	nm("<leader>lh", function()
+	h.nm("<leader>lh", function()
 		local filter = { bufnr = 0 }
 		lsp.inlay_hint.enable(not lsp.inlay_hint.is_enabled(filter), filter)
 	end, "Toggle inlay hints")
 
-	nm("K", function()
+	h.nm("K", function()
 		lsp.buf.hover()
 	end, "LSP hover")
 
-	nm("<leader>d", function()
+	h.nm("<leader>d", function()
 		vim.diagnostic.open_float(nil, { focusable = true })
 	end, "Diagnostics float")
 
-	nm("<leader>la", function()
+	h.nm("<leader>la", function()
 		lsp.buf.code_action()
 	end, "Code action")
 
-	nm("<leader>ln", function()
+	h.nm("<leader>ln", function()
 		lsp.buf.rename()
 	end, "Rename symbol")
 
-	nm("<leader>lr", function()
+	h.nm("<leader>lr", function()
 		MiniExtra.pickers.lsp({ scope = "references" })
 	end, "List references")
 
-	nm("gd", function()
+	h.nm("gd", function()
 		lsp.buf.definition()
 	end, "Go to definition")
 
-	nm("gD", function()
+	h.nm("gD", function()
 		lsp.buf.declaration()
 	end, "Go to Declaration")
 
-	nm("<leader>lR", "<cmd>lsp restart<cr>", "Restart LSP")
-	nm("<leader>li", "<cmd>checkhealth vim.lsp<cr>", "Get LSP info")
-	nm("<leader>lp", "<cmd>lsp stop<cr>", "Stop LSP")
-	nm("<leader>ls", "<cmd>lsp start<cr>", "Start LSP")
+	h.nm("<leader>lR", "<cmd>lsp restart<cr>", "Restart LSP")
+	h.nm("<leader>li", "<cmd>checkhealth vim.lsp<cr>", "Get LSP info")
+	h.nm("<leader>lp", "<cmd>lsp stop<cr>", "Stop LSP")
+	h.nm("<leader>ls", "<cmd>lsp start<cr>", "Start LSP")
 	-- }}}
 
 	-- Show code actions bulb {{{
