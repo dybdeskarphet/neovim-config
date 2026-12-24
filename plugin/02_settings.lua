@@ -143,8 +143,10 @@ end
 nm("<leader>w", "<c-w>", "Press Ctrl-W")
 -- }}}
 -- Clipboard {{{2
-map({ "v", "n" }, "<leader>p", '<esc>"+p', { noremap = true, desc = "Paste the clipboard after the cursor" })
-map({ "v", "n" }, "<leader>P", '<esc>"+P', { noremap = true, desc = "Paste the clipboard before the cursor" })
+nm("<leader>p", '"+p', "Paste the clipboard after the cursor")
+nm("<leader>P", '"+P', "Paste the clipboard before the cursor")
+vm("<leader>p", '"+p', "Replace selection with clipboard")
+vm("<leader>P", '"+P', "Replace selection with clipboard")
 map({ "v", "n" }, "<leader>y", '"+y', { noremap = true, desc = "Use yank options with system clipboard" })
 -- }}}
 -- Window Management {{{2
@@ -152,8 +154,8 @@ nm("<A-S-l>", "<cmd>wincmd L<cr>", "Move to far right")
 nm("<A-S-h>", "<cmd>wincmd H<cr>", "Move to far left")
 nm("<A-S-j>", "<cmd>wincmd J<cr>", "Move to far bottom")
 nm("<A-S-k>", "<cmd>wincmd K<cr>", "Move to far top")
-nm("<A-C-k>", "<cmd>vertical resize +5<cr>", "Increase the width of current window")
-nm("<A-C-j>", "<cmd>vertical resize -5<cr>", "Decrease the width of current window")
+nm("<A-C-k>", "<cmd>resize +5<cr>", "Increase the height of current window")
+nm("<A-C-j>", "<cmd>resize -5<cr>", "Decrease the height of current window")
 -- }}}
 -- Spellcheck {{{2
 nm("<leader>Ss", "<cmd>set spell<cr>", "Enable Turkish spellcheck")
@@ -178,7 +180,7 @@ vm("K", ":m '<-2<CR>gv=gv", "Move the visual block up")
 vm("J", ":m '>+1<CR>gv=gv", "Move the visual block down")
 -- }}}
 -- Mappings for convenience {{{2
-map("n", "<esc><esc>", ":noh<cr>", { noremap = true, silent = true, desc = "Clear hihglights" })
+map("n", "<esc><esc>", ":noh<cr>", { noremap = true, silent = true, desc = "Clear highlights" })
 -- }}}
 -- Create splits {{{2
 nm("<leader>\\", "<cmd>vsplit<cr>", "Create a vertical split")
