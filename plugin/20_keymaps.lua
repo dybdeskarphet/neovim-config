@@ -1,38 +1,36 @@
-local h = require("helpers")
-
 -- Global {{{
-h.nm("<leader>w", "<c-w>", "Press Ctrl-W")
+Config.nm("<leader>w", "<c-w>", "Press Ctrl-W")
 -- }}}
 
 -- Clipboard {{{
-h.nm("<leader>p", '"+p', "Paste the clipboard after the cursor")
-h.nm("<leader>P", '"+P', "Paste the clipboard before the cursor")
-h.vm("<leader>p", '"+p', "Replace selection with clipboard")
-h.vm("<leader>P", '"+P', "Replace selection with clipboard")
+Config.nm("<leader>p", '"+p', "Paste the clipboard after the cursor")
+Config.nm("<leader>P", '"+P', "Paste the clipboard before the cursor")
+Config.vm("<leader>p", '"+p', "Replace selection with clipboard")
+Config.vm("<leader>P", '"+P', "Replace selection with clipboard")
 vim.keymap.set({ "v", "n" }, "<leader>y", '"+y', { noremap = true, desc = "Use yank options with system clipboard" })
 -- }}}
 
 -- Window Management {{{
-h.nm("<A-S-l>", "<cmd>wincmd L<cr>", "Move to far right")
-h.nm("<A-S-h>", "<cmd>wincmd H<cr>", "Move to far left")
-h.nm("<A-S-j>", "<cmd>wincmd J<cr>", "Move to far bottom")
-h.nm("<A-S-k>", "<cmd>wincmd K<cr>", "Move to far top")
-h.nm("<A-C-k>", "<cmd>resize +5<cr>", "Increase the height of current window")
-h.nm("<A-C-j>", "<cmd>resize -5<cr>", "Decrease the height of current window")
+Config.nm("<A-S-l>", "<cmd>wincmd L<cr>", "Move to far right")
+Config.nm("<A-S-h>", "<cmd>wincmd H<cr>", "Move to far left")
+Config.nm("<A-S-j>", "<cmd>wincmd J<cr>", "Move to far bottom")
+Config.nm("<A-S-k>", "<cmd>wincmd K<cr>", "Move to far top")
+Config.nm("<A-C-k>", "<cmd>resize +5<cr>", "Increase the height of current window")
+Config.nm("<A-C-j>", "<cmd>resize -5<cr>", "Decrease the height of current window")
 -- }}}
 
 -- Spellcheck {{{
-h.nm("<leader>Ss", "<cmd>set spell<cr>", "Enable Turkish spellcheck")
-h.nm("<leader>Su", "<cmd>set nospell<cr>", "Disable Turkish spellcheck")
+Config.nm("<leader>Ss", "<cmd>set spell<cr>", "Enable Turkish spellcheck")
+Config.nm("<leader>Su", "<cmd>set nospell<cr>", "Disable Turkish spellcheck")
 -- }}}
 
 -- Terminal {{{
-h.nm("<leader>T", "<cmd>botright 10split | term<cr>", "Open a terminal window")
-h.tm("<Esc>", "<C-\\><C-n>", "Exit terminal insert mode")
+Config.nm("<leader>T", "<cmd>botright 10split | term<cr>", "Open a terminal window")
+Config.tm("<Esc>", "<C-\\><C-n>", "Exit terminal insert mode")
 -- }}}
 
 -- Undotree {{{
-h.nm("<leader>u", function()
+Config.nm("<leader>u", function()
 	require("undotree").open({
 		command = math.floor(vim.api.nvim_win_get_width(0) / 3) .. "vnew",
 	})
@@ -40,18 +38,18 @@ end, "Toggle Undotree")
 -- }}}
 
 -- Buffers & Splits {{{
-h.nm("<A-q>", function()
+Config.nm("<A-q>", function()
 	require("mini.bufremove").delete()
 end, "Delete the buffer")
-h.nm("<A-l>", "<cmd>bn<cr>", "Focus on the next buffer")
-h.nm("<A-h>", "<cmd>bp<cr>", "Focus on the previous buffer")
-h.nm("<leader>\\", "<cmd>vsplit<cr>", "Create a vertical split")
-h.nm("<leader>-", "<cmd>split<cr>", "Create a horizontal split")
+Config.nm("<A-l>", "<cmd>bn<cr>", "Focus on the next buffer")
+Config.nm("<A-h>", "<cmd>bp<cr>", "Focus on the previous buffer")
+Config.nm("<leader>\\", "<cmd>vsplit<cr>", "Create a vertical split")
+Config.nm("<leader>-", "<cmd>split<cr>", "Create a horizontal split")
 -- }}}
 
 -- Move visual blocks {{{
-h.vm("K", ":m '<-2<CR>gv=gv", "Move the visual block up")
-h.vm("J", ":m '>+1<CR>gv=gv", "Move the visual block down")
+Config.vm("K", ":m '<-2<CR>gv=gv", "Move the visual block up")
+Config.vm("J", ":m '>+1<CR>gv=gv", "Move the visual block down")
 -- }}}
 
 -- Convenience {{{
@@ -71,7 +69,7 @@ vim.api.nvim_create_user_command("Messages", function()
 	vim.bo[buf].modifiable = false
 	vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = buf, silent = true })
 end, { desc = "Open messages" })
-h.nm("<leader>hm", "<cmd>Messages<cr>", "Open messages")
+Config.nm("<leader>hm", "<cmd>Messages<cr>", "Open messages")
 -- }}}
 
 -- vim: fdm=marker fdl=0

@@ -1,5 +1,3 @@
-local h = require("helpers")
-
 -- mini.notify {{{
 require("mini.notify").setup({
 	lsp_progress = {
@@ -92,7 +90,7 @@ require("mini.statusline").setup({
 -- }}}
 
 -- Run later {{{1
-h.later(function()
+Config.later(function()
 	-- mini.icons {{{2
 	require("mini.icons").setup()
 	MiniIcons.mock_nvim_web_devicons()
@@ -137,8 +135,8 @@ h.later(function()
 				pattern = "due:%d%d%d%d%-%d%d%-%d%d",
 				group = function(_, match)
 					local today = os.date("%Y-%m-%d")
-					local today_ts = h.to_epoch(today)
-					local match_ts = h.to_epoch(match:match("due:(%d%d%d%d%-%d%d%-%d%d)"))
+					local today_ts = Config.to_epoch(today)
+					local match_ts = Config.to_epoch(match:match("due:(%d%d%d%d%-%d%d%-%d%d)"))
 
 					if match == "due:" .. today then
 						return "MiniHipatternsDueToday"
@@ -169,28 +167,28 @@ h.later(function()
 			},
 		},
 	})
-	h.nm("<leader>b", function()
+	Config.nm("<leader>b", function()
 		MiniPick.builtin.buffers()
 	end, "Buffers")
-	h.nm("<leader>tgb", function()
+	Config.nm("<leader>tgb", function()
 		MiniExtra.pickers.git_branches()
 	end, "Git branches")
-	h.nm("<leader>tgo", function()
+	Config.nm("<leader>tgo", function()
 		MiniExtra.pickers.git_files()
 	end, "Git files")
-	h.nm("<leader>to", function()
+	Config.nm("<leader>to", function()
 		MiniPick.builtin.files()
 	end, "Smart find files")
-	h.nm("<leader>f", function()
+	Config.nm("<leader>f", function()
 		MiniPick.builtin.files()
 	end, "Smart find files")
-	h.nm("<leader>tx", function()
+	Config.nm("<leader>tx", function()
 		MiniExtra.pickers.diagnostic()
 	end, "Search diagnostics")
-	h.nm("<leader>tt", function()
+	Config.nm("<leader>tt", function()
 		MiniPick.builtin.grep_live()
 	end, "Live grep")
-	h.nm("<leader>ty", function()
+	Config.nm("<leader>ty", function()
 		MiniExtra.pickers.hipatterns()
 	end, "Find to-do marks")
 	-- }}}
@@ -280,7 +278,7 @@ h.later(function()
 	-- }}}
 
 	-- mini.notify history {{{2
-	h.nm("<leader>hn", MiniNotify.show_history, "Open history")
+	Config.nm("<leader>hn", MiniNotify.show_history, "Open history")
 	-- }}}
 end)
 -- }}}

@@ -1,7 +1,7 @@
 return {
 	settings = {
 		Lua = {
-			diagnostics = { globals = { "vim" } },
+			diagnostics = { globals = { "vim", "Config" } },
 			workspace = {
 				library = {
 					vim.env.VIMRUNTIME,

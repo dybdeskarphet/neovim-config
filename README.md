@@ -19,8 +19,8 @@ Point Neovim's config path at this directory and supply the required packages on
 
 ## Configuration Structure
 
+- `init.lua` – Defines the shared `_G.Config` helper table.
 - `plugin/` – `10_options.lua`, `20_keymaps.lua`, `30_mini.lua`, `40_plugins.lua`.
-- `lua/` – Shared Lua modules (`helpers.lua`, `todo_lint.lua`).
 - `lsp/` – Native `vim.lsp.config` server definitions.
 - `after/ftplugin/` – Filetype-specific settings and plugin setup.
 - `pandoc/` – Pandoc metadata and Mermaid filter used by `md-pdf.nvim`.
