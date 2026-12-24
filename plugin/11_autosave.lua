@@ -1,3 +1,4 @@
+-- Auto-save {{{
 vim.api.nvim_create_autocmd({ "InsertLeave", "BufLeave" }, {
 	group = vim.api.nvim_create_augroup("AutoSave", { clear = true }),
 	callback = function(ev)
@@ -12,3 +13,6 @@ vim.api.nvim_create_autocmd({ "InsertLeave", "BufLeave" }, {
 	end,
 	desc = "Auto-save modified buffers on InsertLeave/BufLeave",
 })
+-- }}}
+
+-- vim: fdm=marker fdl=0

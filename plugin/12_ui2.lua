@@ -1,5 +1,9 @@
+-- Options {{{
 vim.opt.cmdheight = 0
 vim.opt.messagesopt:append("timeout:5000")
+-- }}}
+
+-- ui2 {{{
 require("vim._core.ui2").enable({
 	enable = true,
 	msg = {
@@ -42,3 +46,6 @@ require("vim._core.ui2").enable({
 		},
 	},
 })
+-- }}}
+
+-- vim: fdm=marker fdl=0

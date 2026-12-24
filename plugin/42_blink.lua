@@ -1,5 +1,6 @@
 Config.later(function()
 	require("blink.cmp").setup({
+		-- Keymap {{{
 		keymap = {
 			preset = "default",
 			["<C-k>"] = { "select_prev", "fallback" },
@@ -10,6 +11,9 @@ Config.later(function()
 			["<S-Tab>"] = { "snippet_forward", "fallback" },
 			["<Tab>"] = { "fallback" },
 		},
+		-- }}}
+
+		-- Sources {{{
 		sources = {
 			default = { "snippets", "lsp", "path", "buffer", "env" },
 			per_filetype = {
@@ -45,8 +49,14 @@ Config.later(function()
 				},
 			},
 		},
+		-- }}}
+
+		-- Fuzzy & appearance {{{
 		fuzzy = { implementation = "prefer_rust_with_warning" },
 		appearance = { nerd_font_variant = "mono" },
+		-- }}}
+
+		-- Completion {{{
 		completion = {
 			keyword = { range = "prefix" },
 			accept = { auto_brackets = { enabled = false } },
@@ -86,5 +96,8 @@ Config.later(function()
 				auto_show_delay_ms = 0,
 			},
 		},
+		-- }}}
 	})
 end)
+
+-- vim: fdm=marker fdl=0

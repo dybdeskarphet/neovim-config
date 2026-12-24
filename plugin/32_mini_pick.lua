@@ -1,4 +1,5 @@
 Config.later(function()
+	-- mini.pick {{{
 	require("mini.pick").setup({
 		window = {
 			config = nil,
@@ -14,7 +15,9 @@ Config.later(function()
 			},
 		},
 	})
+	-- }}}
 
+	-- Keybindings {{{
 	Config.nm("<leader>b", function()
 		MiniPick.builtin.buffers()
 	end, "Buffers")
@@ -39,4 +42,7 @@ Config.later(function()
 	Config.nm("<leader>ty", function()
 		MiniExtra.pickers.hipatterns()
 	end, "Find to-do marks")
+	-- }}}
 end)
+
+-- vim: fdm=marker fdl=0

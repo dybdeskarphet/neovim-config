@@ -1,28 +1,43 @@
 Config.later(function()
+	-- mini.icons {{{
 	require("mini.icons").setup()
 	MiniIcons.mock_nvim_web_devicons()
 	MiniIcons.tweak_lsp_kind()
+	-- }}}
 
+	-- mini.pairs {{{
 	require("mini.pairs").setup({
 		mappings = {
 			[">"] = { action = "close", pair = "><" },
 		},
 	})
+	-- }}}
 
+	-- mini.indentscope {{{
 	require("mini.indentscope").setup({
 		symbol = "│",
 		options = {
 			border = "both",
 		},
 	})
+	-- }}}
 
+	-- mini.cursorword + mini.trailspace {{{
 	require("mini.cursorword").setup()
 	require("mini.trailspace").setup()
+	-- }}}
+
+	-- mini.bufremove + mini.ai + mini.surround {{{
 	require("mini.bufremove").setup()
 	require("mini.ai").setup()
 	require("mini.surround").setup()
-	require("mini.extra").setup()
+	-- }}}
 
+	-- mini.extra {{{
+	require("mini.extra").setup()
+	-- }}}
+
+	-- mini.hipatterns {{{
 	local hi_words = MiniExtra.gen_highlighter.words
 	require("mini.hipatterns").setup({
 		highlighters = {
@@ -48,4 +63,7 @@ Config.later(function()
 			},
 		},
 	})
+	-- }}}
 end)
+
+-- vim: fdm=marker fdl=0

@@ -1,5 +1,6 @@
 Config.later(function()
 	require("codecompanion").setup({
+		-- Adapters {{{
 		adapters = {
 			acp = {
 				agy = function()
@@ -59,7 +60,9 @@ Config.later(function()
 				end,
 			},
 		},
+		-- }}}
 
+		-- Interactions {{{
 		interactions = {
 			chat = {
 				adapter = "agy",
@@ -68,13 +71,17 @@ Config.later(function()
 				adapter = "copilot",
 			},
 		},
+		-- }}}
 
+		-- Display {{{
 		display = {
 			diff = {
 				provider = "mini_diff",
 			},
 		},
+		-- }}}
 
+		-- Rules {{{
 		rules = {
 			opts = {
 				chat = {
@@ -85,8 +92,10 @@ Config.later(function()
 				},
 			},
 		},
+		-- }}}
 	})
 
+	-- Keybindings {{{
 	Config.nm("<leader>ac", "<cmd>CodeCompanionChat Toggle<cr>", "Toggle AI chat")
 	Config.nm("<leader>aa", "<cmd>CodeCompanionActions<cr>", "AI actions")
 	Config.vm("<leader>aa", "<cmd>CodeCompanionActions<cr>", "AI actions")
@@ -97,4 +106,7 @@ Config.later(function()
 		"<cmd>CodeCompanion<cr>",
 		{ noremap = true, desc = "AI inline prompt (Copilot)" }
 	)
+	-- }}}
 end)
+
+-- vim: fdm=marker fdl=0

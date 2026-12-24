@@ -1,3 +1,4 @@
+-- Colorscheme (min.nvim) {{{
 require("min").setup({
 	flavor = "kanagawa",
 	transparent = true,
@@ -8,3 +9,6 @@ require("min").setup({
 	},
 })
 vim.cmd.colorscheme("min")
+-- }}}
+
+-- vim: fdm=marker fdl=0

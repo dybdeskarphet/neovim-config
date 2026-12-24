@@ -1,4 +1,5 @@
 Config.later(function()
+	-- Servers {{{
 	vim.lsp.enable({
 		"lua_ls",
 		"fish_lsp",
@@ -18,7 +19,9 @@ Config.later(function()
 		"svelte",
 		"nixd",
 	})
+	-- }}}
 
+	-- Document colors {{{
 	vim.api.nvim_create_autocmd("LspAttach", {
 		group = vim.api.nvim_create_augroup("LspDocumentColors", { clear = true }),
 		callback = function(args)
@@ -28,7 +31,9 @@ Config.later(function()
 			end
 		end,
 	})
+	-- }}}
 
+	-- Keybindings {{{
 	local lsp = vim.lsp
 	Config.nm("<leader>x", function()
 		MiniExtra.pickers.diagnostic()
@@ -60,4 +65,7 @@ Config.later(function()
 	Config.nm("<leader>li", "<cmd>checkhealth vim.lsp<cr>", "Get LSP info")
 	Config.nm("<leader>lp", "<cmd>lsp stop<cr>", "Stop LSP")
 	Config.nm("<leader>ls", "<cmd>lsp start<cr>", "Start LSP")
+	-- }}}
 end)
+
+-- vim: fdm=marker fdl=0

@@ -1,3 +1,4 @@
+-- TSX indentation {{{
 local tsx_filetypes = { "typescriptreact", "javascriptreact" }
 
 local function tsx_indent()
@@ -33,7 +34,9 @@ local function tsx_indent()
 
 	return vim.fn.GetTypescriptIndent()
 end
+-- }}}
 
+-- FileType autocmd {{{
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "*",
 	callback = function(args)
@@ -47,7 +50,9 @@ vim.api.nvim_create_autocmd("FileType", {
 		end
 	end,
 })
+-- }}}
 
+-- treesitter-context {{{
 require("treesitter-context").setup({
 	enable = true,
 	multiwindow = true,
@@ -61,7 +66,9 @@ require("treesitter-context").setup({
 	zindex = 20,
 	on_attach = nil,
 })
+-- }}}
 
+-- nvim-ts-autotag {{{
 require("nvim-ts-autotag").setup({
 	opts = {
 		enable_close = true,
@@ -69,12 +76,16 @@ require("nvim-ts-autotag").setup({
 		enable_close_on_slash = true,
 	},
 })
+-- }}}
 
+-- Commands {{{
 vim.api.nvim_create_user_command("TSCheck", function()
 	local is_active = tostring(vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()] ~= nil)
 	vim.notify("Is TS Active: " .. is_active)
 end, {})
+-- }}}
 
+-- Folding {{{
 vim.go.foldmethod = "expr"
 vim.go.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 
@@ -90,3 +101,6 @@ for _, buf in ipairs(vim.api.nvim_list_bufs()) do
 		end
 	end
 end
+-- }}}
+
+-- vim: fdm=marker fdl=0

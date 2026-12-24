@@ -1,4 +1,5 @@
 Config.later(function()
+	-- mini.diff {{{
 	require("mini.diff").setup({
 		view = {
 			--- @type 'sign' | 'number'.
@@ -26,6 +27,11 @@ Config.later(function()
 			wrap_goto = false,
 		},
 	})
+	-- }}}
 
+	-- mini.git {{{
 	require("mini.git").setup()
+	-- }}}
 end)
+
+-- vim: fdm=marker fdl=0

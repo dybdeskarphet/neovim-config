@@ -1,4 +1,5 @@
 Config.later(function()
+	-- SQL helpers {{{
 	local function get_first_local_db()
 		local files = vim.fn.glob("*.{db,sqlite,sqlite3}", true, true)
 		if #files > 0 then
@@ -14,7 +15,9 @@ Config.later(function()
 		end
 		return { "sqlite3" }
 	end
+	-- }}}
 
+	-- iron.nvim {{{
 	local iron = require("iron.core")
 	local common = require("iron.fts.common")
 
@@ -64,7 +67,9 @@ Config.later(function()
 		},
 		ignore_blank_lines = true,
 	})
+	-- }}}
 
+	-- Keybindings {{{
 	Config.nm("<leader>kr", function()
 		vim.cmd("IronRepl")
 	end, "Toggle REPL window")
@@ -116,4 +121,7 @@ Config.later(function()
 			vim.cmd("wincmd | | wincmd _")
 		end
 	end, "Toggle terminal zoom by size")
+	-- }}}
 end)
+
+-- vim: fdm=marker fdl=0

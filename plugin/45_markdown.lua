@@ -1,6 +1,8 @@
 Config.later(function()
 	require("render-markdown").setup({
 		file_types = { "markdown", "codecompanion" },
+
+		-- Heading {{{
 		heading = {
 			enabled = true,
 			sign = true,
@@ -34,6 +36,9 @@ Config.later(function()
 				"RenderMarkdownH6",
 			},
 		},
+		-- }}}
+
+		-- Bullet {{{
 		bullet = {
 			enabled = true,
 			icons = { "", "", "", "" },
@@ -46,6 +51,9 @@ Config.later(function()
 			right_pad = 0,
 			highlight = "RenderMarkdownBullet",
 		},
+		-- }}}
+
+		-- Checkbox {{{
 		checkbox = {
 			enabled = true,
 			position = "inline",
@@ -73,6 +81,9 @@ Config.later(function()
 				},
 			},
 		},
+		-- }}}
+
+		-- LaTeX {{{
 		latex = {
 			enabled = true,
 			render_modes = false,
@@ -82,8 +93,14 @@ Config.later(function()
 			top_pad = 0,
 			bottom_pad = 0,
 		},
+		-- }}}
+
+		-- Code {{{
 		code = {
 			border = "thin",
 		},
+		-- }}}
 	})
 end)
+
+-- vim: fdm=marker fdl=0

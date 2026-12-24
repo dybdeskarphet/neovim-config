@@ -1,4 +1,5 @@
 Config.later(function()
+	-- conform.nvim {{{
 	require("conform").setup({
 		formatters_by_ft = {
 			lua = { "stylua" },
@@ -34,7 +35,9 @@ Config.later(function()
 			return { timeout_ms = 2000, lsp_format = "fallback" }
 		end,
 	})
+	-- }}}
 
+	-- Commands {{{
 	vim.api.nvim_create_user_command("FormatDisable", function(args)
 		if args.bang then
 			vim.b.disable_autoformat = true
@@ -60,10 +63,15 @@ Config.later(function()
 		desc = "Re-enable autoformat-on-save",
 		bang = true,
 	})
+	-- }}}
 
+	-- Keybindings {{{
 	Config.nm("<leader>lfe", "<cmd>FormatEnable!<cr>", "Enable formatting (buffer)")
 	Config.nm("<leader>lfd", "<cmd>FormatDisable!<cr>", "Disable formatting (buffer)")
 	Config.nm("<leader>F", function()
 		require("conform").format({ bufnr = vim.api.nvim_get_current_buf() })
 	end, "Format the buffer")
+	-- }}}
 end)
+
+-- vim: fdm=marker fdl=0

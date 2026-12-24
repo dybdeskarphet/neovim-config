@@ -1,6 +1,7 @@
 Config.later(function()
 	local clue = require("mini.clue")
 	clue.setup({
+		-- Triggers {{{
 		triggers = {
 			{ mode = { "n", "x" }, keys = "<Leader>" },
 			{ mode = "n", keys = "[" },
@@ -14,6 +15,9 @@ Config.later(function()
 			{ mode = "n", keys = "<C-w>" },
 			{ mode = { "n", "x" }, keys = "z" },
 		},
+		-- }}}
+
+		-- Clues {{{
 		clues = {
 			{ mode = "n", keys = "<leader>m", desc = "+Markdown" },
 			{ mode = "n", keys = "<leader>S", desc = "+Spellcheck" },
@@ -31,8 +35,14 @@ Config.later(function()
 			clue.gen_clues.windows(),
 			clue.gen_clues.z(),
 		},
+		-- }}}
+
+		-- Window {{{
 		window = {
 			delay = 100,
 		},
+		-- }}}
 	})
 end)
+
+-- vim: fdm=marker fdl=0
