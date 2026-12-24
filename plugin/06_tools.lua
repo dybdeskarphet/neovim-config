@@ -39,10 +39,6 @@ h.later(function()
 	})
 	-- }}}
 
-	-- nvim-highlight-colors {{{
-	require("nvim-highlight-colors").setup()
-	-- }}}
-
 	-- mini.pick {{{
 	require("mini.pick").setup({
 		window = {
@@ -59,7 +55,6 @@ h.later(function()
 			},
 		},
 	})
-	require("mini.extra").setup()
 	h.nm("<leader>b", function()
 		MiniPick.builtin.buffers()
 	end, "Buffers")
@@ -118,10 +113,6 @@ h.later(function()
 		},
 	})
 	require("mini.git").setup()
-	-- }}}
-
-	-- mini.comment {{{
-	require("mini.comment").setup()
 	-- }}}
 
 	-- mini.bufremove {{{

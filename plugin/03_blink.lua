@@ -46,7 +46,7 @@ h.later(function()
 						show_documentation_window = true,
 					},
 					should_show_items = function()
-						return vim.tbl_contains({ "sh", "fish" }, vim.o.filetype)
+						return vim.tbl_contains({ "sh", "fish" }, vim.bo.filetype)
 					end,
 				},
 				snippets = {

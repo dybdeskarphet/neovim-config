@@ -21,7 +21,6 @@ h.later(function()
 	-- }}}
 	-- Setup {{{2
 	local iron = require("iron.core")
-	local view = require("iron.view")
 	local common = require("iron.fts.common")
 
 	iron.setup({
