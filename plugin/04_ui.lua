@@ -245,7 +245,7 @@ later(function()
 				none = {
 					raw = "[?]",
 					rendered = "󰟢 ",
-					highlight = "GruvboxMinimalBlue",
+					highlight = "MinBlue",
 					scope_highlight = nil,
 				},
 			},
