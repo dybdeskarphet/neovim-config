@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-This is my personal Neovim configuration, designed for efficiency and customization. It includes various plugins for better development experience, LSP support, formatting, and more.
+This is my personal Neovim configuration (targeting Neovim 0.13.0), designed to be managed declaratively with Nix. It includes plugins, native LSP configs, formatting, and markdown/REPL tooling.
 </p>
 
 ## Screenshots
@@ -13,24 +13,16 @@ This is my personal Neovim configuration, designed for efficiency and customizat
 
 ## Installation
 
-Ensure you have Neovim installed, then clone this configuration into your Neovim directory:
+This configuration expects plugins, Tree-sitter parsers, language servers, and formatters to be provided externally via Nix (no `vim.pack`, `mason.nvim`, or `nvim-treesitter` installer).
 
-```sh
-git clone https://github.com/dybdeskarphet/neovim-config ~/.config/nvim
-```
-
-Plugins will be installed automatically when you open Neovim.
-
-```sh
-nvim
-```
-
-Ensure you have `npm` installed for **Markdown Preview** to build. `mini.deps` will automatically set up and install everything else.
+Point Neovim's config path at this directory and supply the required packages on `PATH` and in Neovim's runtimepath.
 
 ## Configuration Structure
 
-- `plugin/` – All the configurations.
-- `after/ftplugin/` – Configurtaions for certain file types.
+- `plugin/` – Plugin and editor configuration.
+- `lua/` – Shared Lua modules (`helpers.lua`, `todo_lint.lua`).
+- `lsp/` – Native `vim.lsp.config` server definitions.
+- `after/ftplugin/` – Filetype-specific settings and plugin setup.
+- `pandoc/` – Pandoc metadata and Mermaid filter used by `md-pdf.nvim`.
+- `snippets/` – User-defined snippets.
 - `spell/` – Spell files.
-- `queries/` – User defined queries.
-- `snippets/` – User defined snippets (`rafamadriz/friendly-snippets` is also installed; there is no connection between the two).
