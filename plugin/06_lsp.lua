@@ -49,7 +49,7 @@ later(function()
 				"postcss.config.ts",
 				"package.json",
 			})
-			if on_dir then
+			if root and on_dir then
 				on_dir(root)
 			end
 			return root
@@ -236,7 +236,14 @@ later(function()
 			end
 		end
 	end
-	if not pcall(registry.get_package, other_packages[1]) then
+	local needs_refresh = false
+	for _, tool in ipairs(other_packages) do
+		if not pcall(registry.get_package, tool) then
+			needs_refresh = true
+			break
+		end
+	end
+	if needs_refresh then
 		registry.refresh(ensure_installed)
 	else
 		ensure_installed()
@@ -289,28 +296,35 @@ later(function()
 			notify("Disabled autoformat for current buffer")
 		else
 			g.disable_autoformat = true
+			notify("Disabled autoformat globally")
 		end
 	end, {
 		desc = "Disable autoformat-on-save",
 		bang = true,
 	})
-	vim.api.nvim_create_user_command("FormatEnable", function()
-		b.disable_autoformat = false
-		g.disable_autoformat = false
-		notify("Enabled autoformat for current buffer")
+	vim.api.nvim_create_user_command("FormatEnable", function(args)
+		if args.bang then
+			b.disable_autoformat = false
+			notify("Enabled autoformat for current buffer")
+		else
+			b.disable_autoformat = false
+			g.disable_autoformat = false
+			notify("Enabled autoformat globally")
+		end
 	end, {
 		desc = "Re-enable autoformat-on-save",
+		bang = true,
 	})
-	nm("<leader>lfe", "<cmd>FormatEnable<cr>", "Enable formatting")
-	nm("<leader>lfd", "<cmd>FormatDisable!<cr>", "Disable formatting")
+	nm("<leader>lfe", "<cmd>FormatEnable!<cr>", "Enable formatting (buffer)")
+	nm("<leader>lfd", "<cmd>FormatDisable!<cr>", "Disable formatting (buffer)")
 
 	nm("<leader>F", function()
 		require("conform").format({ bufnr = vim.api.nvim_get_current_buf() })
 	end, "Format the buffer")
 	nm("<leader>x", function()
 		MiniExtra.pickers.diagnostic()
-	end, "Toggle diagnostics (clue)")
-	nm("<leader>X", vim.diagnostic.setloclist, "Toggle diagnostics (split)")
+	end, "Diagnostics picker")
+	nm("<leader>X", vim.diagnostic.setloclist, "Diagnostics loclist")
 
 	local lsp = vim.lsp
 
