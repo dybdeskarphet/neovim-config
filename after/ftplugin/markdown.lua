@@ -18,14 +18,11 @@ if not vim.g._markdown_plugins_loaded then
 	})
 	-- }}}
 
-	-- markdown-preview {{{
-	require("markdown-preview").setup({
-		theme = "dark",
-		browser = { "brave", "--new-window" },
-		preview_options = {
-			sync_scroll_type = "top",
-			front_matter = "panel",
-		},
+	-- live-preview.nvim {{{
+	require("livepreview.config").set({
+		browser = "brave --new-window",
+		picker = "mini.pick",
+		sync_scroll = true,
 	})
 	-- }}}
 
@@ -34,7 +31,7 @@ if not vim.g._markdown_plugins_loaded then
 	-- }}}
 
 	-- Keybindings {{{
-	Config.nm("<leader>mp", "<cmd>MarkdownPreview<CR>", "Preview markdown file")
+	Config.nm("<leader>mp", "<cmd>LivePreview start<CR>", "Preview markdown file")
 	Config.nm("<leader>mt", "<cmd>RenderMarkdown toggle<CR>", "Toggle markdown rendering")
 	Config.nm("<leader>mc", function()
 		require("md-pdf").convert_md_to_pdf()

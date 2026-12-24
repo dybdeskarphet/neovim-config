@@ -16,22 +16,6 @@
         "type": "github"
       }
     },
-    "markdown-preview-nvim": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795859408,
-        "narHash": "sha256-NLGxPchS3GDul//4v81IQdr7lMNwAif7HJGKnWVmRSg=",
-        "owner": "sammaji",
-        "repo": "markdown-preview.nvim",
-        "rev": "89c74770e585bf0bd9863892b1e6c3a98a0e610a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "sammaji",
-        "repo": "markdown-preview.nvim",
-        "type": "github"
-      }
-    },
     "md-pdf-nvim": {
       "flake": false,
       "locked": {
@@ -83,7 +67,6 @@
     "root": {
       "inputs": {
         "easytables-nvim": "easytables-nvim",
-        "markdown-preview-nvim": "markdown-preview-nvim",
         "md-pdf-nvim": "md-pdf-nvim",
         "min-nvim": "min-nvim",
         "nixpkgs": "nixpkgs",

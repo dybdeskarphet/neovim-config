@@ -1,6 +1,7 @@
 {
   description = "Standalone Nix-wrapped Neovim 0.13 configuration";
 
+  # Inputs {{{
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -16,15 +17,12 @@
       url = "github:arminveres/md-pdf.nvim";
       flake = false;
     };
-    markdown-preview-nvim = {
-      url = "github:sammaji/markdown-preview.nvim";
-      flake = false;
-    };
     vim-mediawiki = {
       url = "github:m-pilia/vim-mediawiki";
       flake = false;
     };
   };
+  # }}}
 
   outputs =
     {
@@ -33,7 +31,6 @@
       min-nvim,
       easytables-nvim,
       md-pdf-nvim,
-      markdown-preview-nvim,
       vim-mediawiki,
     }:
     let
@@ -50,6 +47,7 @@
           pkgs = nixpkgs.legacyPackages.${system};
           inherit (pkgs) lib vimPlugins vimUtils;
 
+          # Config source {{{
           configDir = lib.fileset.toSource {
             root = ./.;
             fileset = lib.fileset.unions [
@@ -62,7 +60,9 @@
               ./spell
             ];
           };
+          # }}}
 
+          # Treesitter grammars {{{
           treesitter = vimPlugins.nvim-treesitter.withPlugins (p: [
             p.lua
             p.toml
@@ -84,7 +84,9 @@
             p.corn
             p.yaml
           ]);
+          # }}}
 
+          # Plugins {{{
           plugins = [
             # From nixpkgs
             vimPlugins.mini-nvim
@@ -103,6 +105,7 @@
             vimPlugins.codecompanion-nvim
             vimPlugins.vimtex
             vimPlugins.csvview-nvim
+            vimPlugins.live-preview-nvim
 
             # Not in nixpkgs (or different upstream fork)
             (vimUtils.buildVimPlugin {
@@ -122,38 +125,10 @@
               src = vim-mediawiki;
               nvimSkipModules = [ "vim-mediawiki.cmp_mediawiki" ];
             })
-            (
-              let
-                mkdpBinInfo =
-                  {
-                    x86_64-linux = {
-                      name = "markdown-preview-linux";
-                      hash = "sha256-hZeeHa3VHbUaXGZvavmo2RIOmMGvML1/1P8RgG94Y2Q=";
-                    };
-                    aarch64-linux = {
-                      name = "markdown-preview-linux-arm64";
-                      hash = "sha256-OwvIvto+GZeRR64nFNETpyD8onpth+QN8k+XNFZ+br0=";
-                    };
-                  }
-                  .${system};
-                mkdpBinTar = pkgs.fetchurl {
-                  url = "https://github.com/sammaji/markdown-preview.nvim/releases/download/v0.3.1/${mkdpBinInfo.name}.tar.gz";
-                  inherit (mkdpBinInfo) hash;
-                };
-              in
-              vimUtils.buildVimPlugin {
-                name = "markdown-preview.nvim";
-                src = markdown-preview-nvim;
-                nvimRequireCheck = "markdown-preview";
-                postInstall = ''
-                  mkdir -p "$out/app/bin"
-                  tar -xzf "${mkdpBinTar}" -C "$out/app/bin"
-                  chmod +x "$out/app/bin/${mkdpBinInfo.name}"
-                '';
-              }
-            )
           ];
+          # }}}
 
+          # Extra packages {{{
           extraPackages = with pkgs; [
             # LSP servers
             lua-language-server
@@ -194,7 +169,9 @@
             fd
             yazi
           ];
+          # }}}
 
+          # Neovim wrapper {{{
           configPkg = pkgs.runCommand "nvim-user-config" { } ''
             cp -r ${configDir} $out
           '';
@@ -211,6 +188,7 @@
               dofile("${configDir}/init.lua")
             '';
           };
+          # }}}
         in
         {
           default = nvim;
@@ -218,11 +196,15 @@
         }
       );
 
+      # Apps {{{
       apps = forAllSystems (system: {
         default = {
           type = "app";
           program = "${self.packages.${system}.default}/bin/nvim";
         };
       });
+      # }}}
     };
 }
+
+# vim: fdm=marker fdl=0
