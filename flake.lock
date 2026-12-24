@@ -1,0 +1,112 @@
+{
+  "nodes": {
+    "easytables-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1762075109,
+        "narHash": "sha256-lmdSqr/cubtFJqGdp3DGvVs/c7mSrpl6sQaqvpiParI=",
+        "owner": "Myzel394",
+        "repo": "easytables.nvim",
+        "rev": "4d7b4d98ab315b90156614e16e0a2b6dbbf2a108",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Myzel394",
+        "repo": "easytables.nvim",
+        "type": "github"
+      }
+    },
+    "markdown-preview-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795859408,
+        "narHash": "sha256-NLGxPchS3GDul//4v81IQdr7lMNwAif7HJGKnWVmRSg=",
+        "owner": "sammaji",
+        "repo": "markdown-preview.nvim",
+        "rev": "89c74770e585bf0bd9863892b1e6c3a98a0e610a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sammaji",
+        "repo": "markdown-preview.nvim",
+        "type": "github"
+      }
+    },
+    "md-pdf-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797787161,
+        "narHash": "sha256-gT4XmjPyQnxRfWzHrIcUKamxjSFJkcygh0zlPF7vtk8=",
+        "owner": "arminveres",
+        "repo": "md-pdf.nvim",
+        "rev": "a285648f71674301ccdf58357000973dbef4f99f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "arminveres",
+        "repo": "md-pdf.nvim",
+        "type": "github"
+      }
+    },
+    "min-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794753508,
+        "narHash": "sha256-Dz7gdueUo9vCkMURnfvQ9bbAhDFn7QEPAYm7gKyOnT8=",
+        "owner": "dybdeskarphet",
+        "repo": "min.nvim",
+        "rev": "6ebcf3847b3aa42fe05b3c5c1ff33991a5af6007",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dybdeskarphet",
+        "repo": "min.nvim",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "easytables-nvim": "easytables-nvim",
+        "markdown-preview-nvim": "markdown-preview-nvim",
+        "md-pdf-nvim": "md-pdf-nvim",
+        "min-nvim": "min-nvim",
+        "nixpkgs": "nixpkgs",
+        "vim-mediawiki": "vim-mediawiki"
+      }
+    },
+    "vim-mediawiki": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1729973244,
+        "narHash": "sha256-NjTJURsiC1eZfrCkHFoqJOweflN6rPkdve17LYz0qtE=",
+        "owner": "m-pilia",
+        "repo": "vim-mediawiki",
+        "rev": "39987c3b7b3af25e223454d28dcfa91605eb693a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "m-pilia",
+        "repo": "vim-mediawiki",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
