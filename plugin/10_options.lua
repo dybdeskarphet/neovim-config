@@ -130,6 +130,7 @@ vim.cmd.packadd("nvim.undotree")
 
 -- ui2 {{{
 -- vim.opt.cmdheight = 0
+vim.opt.messagesopt:append("timeout:5000")
 require("vim._core.ui2").enable({
 	enable = true,
 	msg = {
@@ -161,15 +162,11 @@ require("vim._core.ui2").enable({
 			wmsg = "msg",
 			typed_cmd = "cmd",
 		},
-		cmd = {
-			height = 0.5,
-		},
 		dialog = {
 			height = 0.5,
 		},
 		msg = {
 			height = 0.3,
-			timeout = 5000,
 		},
 		pager = {
 			height = 0.5,
