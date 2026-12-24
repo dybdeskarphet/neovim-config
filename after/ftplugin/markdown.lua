@@ -1,61 +1,67 @@
--- Initialize plugins {{{
-vim.api.nvim_create_autocmd("PackChanged", {
-	callback = function(ev)
-		local data = ev.data
-		if data.spec.name == "markdown-preview.nvim" and data.kind ~= "delete" then
-			local cmd = vim.fn.has("win32") == 1 and { "cmd.exe", "/c", "install.cmd" } or { "./install.sh" }
-			vim.system(cmd, { cwd = data.path .. "/app" }):wait()
-		end
-	end,
-})
+if not vim.g._markdown_plugins_loaded then
+	vim.g._markdown_plugins_loaded = true
 
-add({
-	gh("nvim-treesitter/nvim-treesitter"),
-	gh("arminveres/md-pdf.nvim"),
-	gh("Myzel394/easytables.nvim"),
-	gh("sammaji/markdown-preview.nvim"),
-})
--- }}}
+	-- Initialize plugins {{{
+	local pack_group = vim.api.nvim_create_augroup("MarkdownPreviewPack", { clear = true })
+	vim.api.nvim_create_autocmd("PackChanged", {
+		group = pack_group,
+		callback = function(ev)
+			local data = ev.data
+			if data.spec.name == "markdown-preview.nvim" and data.kind ~= "delete" then
+				local cmd = vim.fn.has("win32") == 1 and { "cmd.exe", "/c", "install.cmd" } or { "./install.sh" }
+				vim.system(cmd, { cwd = data.path .. "/app" }):wait()
+			end
+		end,
+	})
 
--- md-pdf.nvim {{{
-require("md-pdf").setup({
-	pdf_engine = "typst",
-	margins = "2cm",
-	toc = true,
-	pandoc_user_args = {
-		"--metadata-file",
-		vim.fn.stdpath("config") .. "/pandoc/typst.yaml",
-		"--lua-filter",
-		vim.fn.stdpath("config") .. "/pandoc/mermaid.lua",
-	},
-	preview_cmd = function()
-		return "zathura"
-	end,
-})
--- }}}
+	add({
+		gh("nvim-treesitter/nvim-treesitter"),
+		gh("arminveres/md-pdf.nvim"),
+		gh("Myzel394/easytables.nvim"),
+		gh("sammaji/markdown-preview.nvim"),
+	})
+	-- }}}
 
--- markdown-preview {{{
-require("markdown-preview").setup({
-	theme = "dark",
-	browser = { "brave", "--new-window" },
-	preview_options = {
-		sync_scroll_type = "top",
-		front_matter = "panel",
-	},
-})
--- }}}
+	-- md-pdf.nvim {{{
+	require("md-pdf").setup({
+		pdf_engine = "typst",
+		margins = "2cm",
+		toc = true,
+		pandoc_user_args = {
+			"--metadata-file",
+			vim.fn.stdpath("config") .. "/pandoc/typst.yaml",
+			"--lua-filter",
+			vim.fn.stdpath("config") .. "/pandoc/mermaid.lua",
+		},
+		preview_cmd = function()
+			return "zathura"
+		end,
+	})
+	-- }}}
 
--- easytables.nvim {{{
-require("easytables").setup()
--- }}}
+	-- markdown-preview {{{
+	require("markdown-preview").setup({
+		theme = "dark",
+		browser = { "brave", "--new-window" },
+		preview_options = {
+			sync_scroll_type = "top",
+			front_matter = "panel",
+		},
+	})
+	-- }}}
 
--- Keybindings {{{
-nm("<leader>mp", "<cmd>MarkdownPreview<CR>", "Preview markdown file")
-nm("<leader>mt", "<cmd>RenderMarkdown toggle<CR>", "Toggle markdown rendering")
-nm("<leader>mc", function()
-	require("md-pdf").convert_md_to_pdf()
-end, "Convert markdown file to PDF")
--- }}}
+	-- easytables.nvim {{{
+	require("easytables").setup()
+	-- }}}
+
+	-- Keybindings {{{
+	nm("<leader>mp", "<cmd>MarkdownPreview<CR>", "Preview markdown file")
+	nm("<leader>mt", "<cmd>RenderMarkdown toggle<CR>", "Toggle markdown rendering")
+	nm("<leader>mc", function()
+		require("md-pdf").convert_md_to_pdf()
+	end, "Convert markdown file to PDF")
+	-- }}}
+end
 
 -- Todo markdown linter {{{
 local todo_lint_ns = vim.api.nvim_create_namespace("todo_markdown_lint")
