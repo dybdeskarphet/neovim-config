@@ -89,7 +89,7 @@ later(function()
 		MiniPick.builtin.files()
 	end, "Smart find files")
 	nm("<leader>tx", function()
-		MiniPick.pickers.diagnostic()
+		MiniExtra.pickers.diagnostic()
 	end, "Search diagnostics")
 	nm("<leader>tt", function()
 		MiniPick.builtin.grep_live()
@@ -116,7 +116,7 @@ later(function()
 		mappings = {
 			apply = "gh",
 			reset = "gH",
-			textgbject = "gh",
+			textobject = "gh",
 			goto_first = "[H",
 			goto_prev = "[h",
 			goto_next = "]h",
@@ -184,7 +184,7 @@ later(function()
 			{ mode = "n", keys = "<leader>m", desc = "+Markdown" },
 			{ mode = "n", keys = "<leader>S", desc = "+Spellcheck" },
 			{ mode = "n", keys = "<leader>t", desc = "+Pick" },
-			{ mode = "n", keys = "<leader>r", desc = "+REPL" },
+			{ mode = "n", keys = "<leader>k", desc = "+REPL" },
 			{ mode = "n", keys = "<leader>tg", desc = "+Git Pick" },
 			{ mode = "n", keys = "<leader>l", desc = "+LSP commands" },
 			{ mode = "n", keys = "<leader>a", desc = "+AI" },
@@ -227,7 +227,7 @@ later(function()
 
 		vim.bo[buf].modifiable = false
 		map("n", "q", "<cmd>close<cr>", { buffer = buf, silent = true })
-	end, { desc = "Close messages" })
+	end, { desc = "Open messages" })
 	nm("<leader>hm", "<cmd>Messages<cr>", "Open messages")
 	-- }}}
 end)
