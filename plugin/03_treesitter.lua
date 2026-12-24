@@ -41,7 +41,7 @@ local disabled_indent_filetypes = { "typescriptreact", "javascriptreact" }
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "*",
 	callback = function(args)
-		pcall(vim.treesitter.start)
+		pcall(vim.treesitter.start, args.buf)
 		local ft = vim.bo[args.buf].filetype
 		if not vim.tbl_contains(disabled_indent_filetypes, ft) then
 			vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
@@ -91,10 +91,12 @@ go.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 -- Trigger Treesitter for already loaded buffers and set up folding {{{
 for _, buf in ipairs(vim.api.nvim_list_bufs()) do
 	if vim.api.nvim_buf_is_loaded(buf) then
-		if pcall(vim.treesitter.start) then
-			if vim.wo.foldmethod == "manual" then
-				wo.foldmethod = "expr"
-				wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+		if pcall(vim.treesitter.start, buf) then
+			for _, win in ipairs(vim.fn.win_findbuf(buf)) do
+				if vim.wo[win].foldmethod == "manual" then
+					vim.wo[win].foldmethod = "expr"
+					vim.wo[win].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+				end
 			end
 		end
 	end
