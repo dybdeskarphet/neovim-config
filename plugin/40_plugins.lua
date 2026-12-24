@@ -307,13 +307,6 @@ Config.later(function()
 	end)
 	-- }}}
 
-	-- auto-save.nvim {{{2
-	require("auto-save").setup({
-		events = { "InsertLeave", "BufLeave" },
-		silent = false,
-	})
-	-- }}}
-
 	-- LSP {{{2
 	vim.lsp.enable({
 		"lua_ls",
@@ -329,7 +322,6 @@ Config.later(function()
 		"texlab",
 		"hyprls",
 		"yamlls",
-		"csharp_ls",
 		"taplo",
 		"tinymist",
 		"svelte",
@@ -377,12 +369,6 @@ Config.later(function()
 	Config.nm("<leader>li", "<cmd>checkhealth vim.lsp<cr>", "Get LSP info")
 	Config.nm("<leader>lp", "<cmd>lsp stop<cr>", "Stop LSP")
 	Config.nm("<leader>ls", "<cmd>lsp start<cr>", "Start LSP")
-
-	require("nvim-lightbulb").setup({
-		autocmd = { enabled = true },
-		sign = { enabled = false, text = "" },
-		virtual_text = { enabled = true, text = "" },
-	})
 	-- }}}
 
 	-- conform.nvim {{{2

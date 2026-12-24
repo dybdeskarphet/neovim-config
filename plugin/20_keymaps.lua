@@ -56,20 +56,4 @@ Config.vm("J", ":m '>+1<CR>gv=gv", "Move the visual block down")
 vim.keymap.set("n", "<esc><esc>", ":noh<cr>", { noremap = true, silent = true, desc = "Clear highlights" })
 -- }}}
 
--- Messages {{{
-vim.api.nvim_create_user_command("Messages", function()
-	local buf = vim.api.nvim_create_buf(false, true)
-
-	vim.cmd("vsplit")
-	vim.api.nvim_win_set_buf(0, buf)
-
-	local msgs = vim.fn.execute("messages")
-	vim.api.nvim_buf_set_lines(buf, 0, -1, false, vim.split(msgs, "\n"))
-
-	vim.bo[buf].modifiable = false
-	vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = buf, silent = true })
-end, { desc = "Open messages" })
-Config.nm("<leader>hm", "<cmd>Messages<cr>", "Open messages")
--- }}}
-
 -- vim: fdm=marker fdl=0
