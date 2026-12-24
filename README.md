@@ -19,7 +19,7 @@ Point Neovim's config path at this directory and supply the required packages on
 
 ## Configuration Structure
 
-- `plugin/` – Plugin and editor configuration.
+- `plugin/` – `10_options.lua`, `20_keymaps.lua`, `30_mini.lua`, `40_plugins.lua`.
 - `lua/` – Shared Lua modules (`helpers.lua`, `todo_lint.lua`).
 - `lsp/` – Native `vim.lsp.config` server definitions.
 - `after/ftplugin/` – Filetype-specific settings and plugin setup.

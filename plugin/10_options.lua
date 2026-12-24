@@ -1,5 +1,3 @@
-local h = require("helpers")
-
 -- Disable comments on pressing Enter {{{
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "*",
@@ -125,52 +123,59 @@ for _, plugin in pairs(disabled_built_ins) do
 end
 -- }}}
 
--- Mappings {{{1
--- Global {{{2
-h.nm("<leader>w", "<c-w>", "Press Ctrl-W")
+-- Built-in optional packages {{{
+vim.cmd.packadd("nohlsearch")
+vim.cmd.packadd("nvim.undotree")
 -- }}}
--- Clipboard {{{2
-h.nm("<leader>p", '"+p', "Paste the clipboard after the cursor")
-h.nm("<leader>P", '"+P', "Paste the clipboard before the cursor")
-h.vm("<leader>p", '"+p', "Replace selection with clipboard")
-h.vm("<leader>P", '"+P', "Replace selection with clipboard")
-vim.keymap.set({ "v", "n" }, "<leader>y", '"+y', { noremap = true, desc = "Use yank options with system clipboard" })
--- }}}
--- Window Management {{{2
-h.nm("<A-S-l>", "<cmd>wincmd L<cr>", "Move to far right")
-h.nm("<A-S-h>", "<cmd>wincmd H<cr>", "Move to far left")
-h.nm("<A-S-j>", "<cmd>wincmd J<cr>", "Move to far bottom")
-h.nm("<A-S-k>", "<cmd>wincmd K<cr>", "Move to far top")
-h.nm("<A-C-k>", "<cmd>resize +5<cr>", "Increase the height of current window")
-h.nm("<A-C-j>", "<cmd>resize -5<cr>", "Decrease the height of current window")
--- }}}
--- Spellcheck {{{2
-h.nm("<leader>Ss", "<cmd>set spell<cr>", "Enable Turkish spellcheck")
-h.nm("<leader>Su", "<cmd>set nospell<cr>", "Disable Turkish spellcheck")
--- }}}
--- Open terminal {{{2
-h.nm("<leader>T", "<cmd>botright 10split | term<cr>", "Open a terminal window")
-h.tm("<Esc>", "<C-\\><C-n>", "Exit terminal insert mode")
--- }}}
--- Delete a buffer {{{2
-h.nm("<A-q>", function()
-	require("mini.bufremove").delete()
-end, "Delete the buffer")
--- }}}
--- Move visual blocks {{{2
-h.vm("K", ":m '<-2<CR>gv=gv", "Move the visual block up")
-h.vm("J", ":m '>+1<CR>gv=gv", "Move the visual block down")
--- }}}
--- Mappings for convenience {{{2
-vim.keymap.set("n", "<esc><esc>", ":noh<cr>", { noremap = true, silent = true, desc = "Clear highlights" })
--- }}}
--- Create splits {{{2
-h.nm("<leader>\\", "<cmd>vsplit<cr>", "Create a vertical split")
-h.nm("<leader>-", "<cmd>split<cr>", "Create a horizontal split")
--- }}}
--- Buffer movement {{{2
-h.nm("<A-l>", "<cmd>bn<cr>", "Focus on the next buffer")
-h.nm("<A-h>", "<cmd>bp<cr>", "Focus on the previous buffer")
+
+-- ui2 {{{
+-- vim.opt.cmdheight = 0
+require("vim._core.ui2").enable({
+	enable = true,
+	msg = {
+		targets = {
+			[""] = "msg",
+			empty = "cmd",
+			bufwrite = "msg",
+			confirm = "cmd",
+			emsg = "pager",
+			echo = "msg",
+			echomsg = "msg",
+			echoerr = "pager",
+			completion = "cmd",
+			list_cmd = "pager",
+			lua_error = "pager",
+			lua_print = "msg",
+			progress = "pager",
+			rpc_error = "pager",
+			quickfix = "msg",
+			search_cmd = "cmd",
+			search_count = "cmd",
+			shell_cmd = "pager",
+			shell_err = "pager",
+			shell_out = "pager",
+			shell_ret = "msg",
+			undo = "msg",
+			verbose = "pager",
+			wildlist = "cmd",
+			wmsg = "msg",
+			typed_cmd = "cmd",
+		},
+		cmd = {
+			height = 0.5,
+		},
+		dialog = {
+			height = 0.5,
+		},
+		msg = {
+			height = 0.3,
+			timeout = 5000,
+		},
+		pager = {
+			height = 0.5,
+		},
+	},
+})
 -- }}}
 
 -- vim: fdm=marker fdl=0
