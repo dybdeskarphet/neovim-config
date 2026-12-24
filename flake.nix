@@ -96,9 +96,7 @@
             vimPlugins.nvim-ts-autotag
             vimPlugins.nvim-lspconfig
             vimPlugins.conform-nvim
-            vimPlugins.nvim-lightbulb
             vimPlugins.render-markdown-nvim
-            vimPlugins.auto-save-nvim
             vimPlugins.plenary-nvim
             vimPlugins.yazi-nvim
             vimPlugins.iron-nvim
@@ -124,13 +122,36 @@
               src = vim-mediawiki;
               nvimSkipModules = [ "vim-mediawiki.cmp_mediawiki" ];
             })
-            # TODO: sammaji/markdown-preview.nvim expects its backend binary in app/bin/
-            # (built from Cargo.toml + Next.js app/ via pnpm, or downloaded by app/install.sh).
-            (vimUtils.buildVimPlugin {
-              name = "markdown-preview.nvim";
-              src = markdown-preview-nvim;
-              nvimRequireCheck = "markdown-preview";
-            })
+            (
+              let
+                mkdpBinInfo =
+                  {
+                    x86_64-linux = {
+                      name = "markdown-preview-linux";
+                      hash = "sha256-hZeeHa3VHbUaXGZvavmo2RIOmMGvML1/1P8RgG94Y2Q=";
+                    };
+                    aarch64-linux = {
+                      name = "markdown-preview-linux-arm64";
+                      hash = "sha256-OwvIvto+GZeRR64nFNETpyD8onpth+QN8k+XNFZ+br0=";
+                    };
+                  }
+                  .${system};
+                mkdpBinTar = pkgs.fetchurl {
+                  url = "https://github.com/sammaji/markdown-preview.nvim/releases/download/v0.3.1/${mkdpBinInfo.name}.tar.gz";
+                  inherit (mkdpBinInfo) hash;
+                };
+              in
+              vimUtils.buildVimPlugin {
+                name = "markdown-preview.nvim";
+                src = markdown-preview-nvim;
+                nvimRequireCheck = "markdown-preview";
+                postInstall = ''
+                  mkdir -p "$out/app/bin"
+                  tar -xzf "${mkdpBinTar}" -C "$out/app/bin"
+                  chmod +x "$out/app/bin/${mkdpBinInfo.name}"
+                '';
+              }
+            )
           ];
 
           extraPackages = with pkgs; [
@@ -147,7 +168,6 @@
             texlab
             hyprls
             yaml-language-server
-            csharp-ls
             taplo
             tinymist
             svelte-language-server
@@ -160,7 +180,6 @@
             prettier
             stylua
             ruff
-            eslint_d
             rustfmt
             shfmt
             nixfmt
