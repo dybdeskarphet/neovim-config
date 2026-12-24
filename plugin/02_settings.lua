@@ -30,18 +30,9 @@ vim.opt.clipboard = ""
 vim.opt.fixeol = false
 -- }}}
 
--- Undo {{{
+-- Undo & autoread {{{
 vim.opt.undofile = true
-local undodir = vim.fn.expand("~/.cache/nvim_undo")
-if vim.fn.isdirectory(undodir) == 0 then
-	vim.fn.mkdir(undodir, "p")
-end
-vim.opt.undodir = undodir
--- }}}
-
--- Searching {{{
-vim.opt.hlsearch = true
-vim.opt.incsearch = true
+vim.opt.autoread = true
 -- }}}
 
 -- Spellcheck {{{
@@ -61,7 +52,6 @@ vim.opt.splitright = true
 -- }}}
 
 -- Wild Menu {{{
-vim.opt.wildmenu = true
 vim.opt.wildmode = "longest:full,full"
 -- }}}
 
@@ -69,7 +59,6 @@ vim.opt.wildmode = "longest:full,full"
 vim.opt.cursorline = true
 vim.opt.number = true
 vim.opt.relativenumber = true
-vim.opt.termguicolors = true
 -- }}}
 
 -- <C-a>/<C-x> tweaks {{{
@@ -117,10 +106,6 @@ vim.filetype.add({
 
 -- Disable Built-in Plugins {{{
 local disabled_built_ins = {
-	"netrw",
-	"netrwPlugin",
-	"netrwSettings",
-	"netrwFileHandlers",
 	"gzip",
 	"zip",
 	"zipPlugin",
@@ -164,12 +149,7 @@ h.nm("<leader>Ss", "<cmd>set spell<cr>", "Enable Turkish spellcheck")
 h.nm("<leader>Su", "<cmd>set nospell<cr>", "Disable Turkish spellcheck")
 -- }}}
 -- Open terminal {{{2
-h.nm("<leader>T", function()
-	vim.cmd.vnew()
-	vim.cmd.term()
-	vim.cmd.wincmd("J")
-	vim.api.nvim_win_set_height(0, 10)
-end, "Open a terminal window")
+h.nm("<leader>T", "<cmd>botright 10split | term<cr>", "Open a terminal window")
 h.tm("<Esc>", "<C-\\><C-n>", "Exit terminal insert mode")
 -- }}}
 -- Delete a buffer {{{2
