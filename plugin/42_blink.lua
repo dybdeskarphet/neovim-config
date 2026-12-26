@@ -1,4 +1,11 @@
 Config.later(function()
+	local snippet_paths = vim.tbl_filter(function(path)
+		return not path:match("friendly.snippets")
+	end, vim.api.nvim_get_runtime_file("snippets", true))
+	if #snippet_paths == 0 then
+		snippet_paths = { vim.fn.stdpath("config") .. "/snippets" }
+	end
+
 	require("blink.cmp").setup({
 		-- Keymap {{{
 		keymap = {
@@ -39,6 +46,7 @@ Config.later(function()
 				snippets = {
 					opts = {
 						friendly_snippets = true,
+						search_paths = snippet_paths,
 						extended_filetypes = {
 							markdown = { "jekyll" },
 							sh = { "shelldoc" },
