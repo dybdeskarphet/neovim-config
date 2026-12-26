@@ -1,10 +1,8 @@
 {
   description = "Standalone Nix-wrapped Neovim 0.13 configuration";
 
-  # Inputs {{{
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-
     min-nvim = {
       url = "github:dybdeskarphet/min.nvim";
       flake = false;
@@ -22,113 +20,103 @@
       flake = false;
     };
   };
-  # }}}
 
   outputs =
-    {
-      self,
-      nixpkgs,
-      min-nvim,
-      easytables-nvim,
-      md-pdf-nvim,
-      vim-mediawiki,
-    }:
+    { self, nixpkgs, ... }@inputs:
     let
       systems = [
         "x86_64-linux"
         "aarch64-linux"
       ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
-    in
-    {
-      packages = forAllSystems (
-        system:
+
+      mkNeovim =
+        pkgs:
         let
-          pkgs = nixpkgs.legacyPackages.${system};
           inherit (pkgs) lib vimPlugins vimUtils;
 
-          # Config source {{{
-          configDir = lib.fileset.toSource {
-            root = ./.;
-            fileset = lib.fileset.unions [
-              ./init.lua
-              ./plugin
-              ./lsp
-              ./after
-              ./pandoc
-              ./snippets
-              ./spell
+          mkPlugin =
+            name: extra:
+            vimUtils.buildVimPlugin (
+              {
+                inherit name;
+                src = inputs.${lib.replaceStrings [ "." ] [ "-" ] name};
+              }
+              // extra
+            );
+
+          configPkg =
+            pkgs.runCommand "nvim-user-config"
+              {
+                src = lib.fileset.toSource {
+                  root = ./.;
+                  fileset = lib.fileset.unions [
+                    ./init.lua
+                    ./plugin
+                    ./lsp
+                    ./after
+                    ./pandoc
+                    ./snippets
+                    ./spell
+                  ];
+                };
+              }
+              ''
+                cp -r $src $out
+              '';
+
+          treesitter = vimPlugins.nvim-treesitter.withPlugins (
+            p: with p; [
+              lua
+              toml
+              typescript
+              javascript
+              python
+              rust
+              hyprlang
+              latex
+              markdown
+              markdown_inline
+              csv
+              html
+              htmldjango
+              nix
+              tsx
+              sql
+              c_sharp
+              corn
+              yaml
+            ]
+          );
+
+          plugins =
+            (with vimPlugins; [
+              mini-nvim
+              blink-cmp
+              blink-cmp-env
+              friendly-snippets
+              treesitter
+              nvim-treesitter-context
+              nvim-ts-autotag
+              nvim-lspconfig
+              conform-nvim
+              render-markdown-nvim
+              plenary-nvim
+              yazi-nvim
+              iron-nvim
+              codecompanion-nvim
+              vimtex
+              csvview-nvim
+              live-preview-nvim
+            ])
+            ++ [
+              (mkPlugin "min.nvim" { })
+              (mkPlugin "easytables.nvim" { })
+              (mkPlugin "md-pdf.nvim" { })
+              (mkPlugin "vim-mediawiki" { nvimSkipModules = [ "vim-mediawiki.cmp_mediawiki" ]; })
+              configPkg
             ];
-          };
-          # }}}
 
-          # Treesitter grammars {{{
-          treesitter = vimPlugins.nvim-treesitter.withPlugins (p: [
-            p.lua
-            p.toml
-            p.typescript
-            p.javascript
-            p.python
-            p.rust
-            p.hyprlang
-            p.latex
-            p.markdown
-            p.markdown_inline
-            p.csv
-            p.html
-            p.htmldjango
-            p.nix
-            p.tsx
-            p.sql
-            p.c_sharp
-            p.corn
-            p.yaml
-          ]);
-          # }}}
-
-          # Plugins {{{
-          plugins = [
-            # From nixpkgs
-            vimPlugins.mini-nvim
-            vimPlugins.blink-cmp
-            vimPlugins.blink-cmp-env
-            vimPlugins.friendly-snippets
-            treesitter
-            vimPlugins.nvim-treesitter-context
-            vimPlugins.nvim-ts-autotag
-            vimPlugins.nvim-lspconfig
-            vimPlugins.conform-nvim
-            vimPlugins.render-markdown-nvim
-            vimPlugins.plenary-nvim
-            vimPlugins.yazi-nvim
-            vimPlugins.iron-nvim
-            vimPlugins.codecompanion-nvim
-            vimPlugins.vimtex
-            vimPlugins.csvview-nvim
-            vimPlugins.live-preview-nvim
-
-            # Not in nixpkgs (or different upstream fork)
-            (vimUtils.buildVimPlugin {
-              name = "min.nvim";
-              src = min-nvim;
-            })
-            (vimUtils.buildVimPlugin {
-              name = "easytables.nvim";
-              src = easytables-nvim;
-            })
-            (vimUtils.buildVimPlugin {
-              name = "md-pdf.nvim";
-              src = md-pdf-nvim;
-            })
-            (vimUtils.buildVimPlugin {
-              name = "vim-mediawiki";
-              src = vim-mediawiki;
-              nvimSkipModules = [ "vim-mediawiki.cmp_mediawiki" ];
-            })
-          ];
-          # }}}
-
-          # Extra packages {{{
           extraPackages = with pkgs; [
             # LSP servers
             lua-language-server
@@ -137,7 +125,7 @@
             basedpyright
             rust-analyzer
             marksman
-            vscode-langservers-extracted # jsonls, cssls, html
+            vscode-langservers-extracted
             typescript-language-server
             bash-language-server
             texlab
@@ -148,7 +136,7 @@
             svelte-language-server
             nixd
 
-            # Formatters / linters
+            # Formatters
             typstyle
             biome
             prettierd
@@ -159,7 +147,7 @@
             shfmt
             nixfmt
 
-            # Runtime tools referenced by config/plugins
+            # Runtime tools
             pandoc
             typst
             mermaid-cli
@@ -170,26 +158,23 @@
             yazi
             uv
           ];
-          # }}}
-
-          # Neovim wrapper {{{
-          configPkg = pkgs.runCommand "nvim-user-config" { } ''
-            cp -r ${configDir} $out
-          '';
-
-          nvim = pkgs.wrapNeovimUnstable pkgs.neovim-unwrapped {
-            plugins = plugins ++ [ configPkg ];
-            wrapperArgs = [
-              "--prefix"
-              "PATH"
-              ":"
-              (lib.makeBinPath extraPackages)
-            ];
-            luaRcContent = ''
-              dofile("${configPkg}/init.lua")
-            '';
-          };
-          # }}}
+        in
+        pkgs.wrapNeovimUnstable pkgs.neovim-unwrapped {
+          inherit plugins;
+          wrapperArgs = [
+            "--prefix"
+            "PATH"
+            ":"
+            (lib.makeBinPath extraPackages)
+          ];
+          luaRcContent = ''dofile("${configPkg}/init.lua")'';
+        };
+    in
+    {
+      packages = forAllSystems (
+        system:
+        let
+          nvim = mkNeovim nixpkgs.legacyPackages.${system};
         in
         {
           default = nvim;
@@ -197,18 +182,12 @@
         }
       );
 
-      # Apps {{{
       apps = forAllSystems (system: {
         default = {
           type = "app";
           program = nixpkgs.lib.getExe self.packages.${system}.default;
-          meta = {
-            description = "Standalone Nix-wrapped Neovim 0.13 configuration";
-          };
+          meta.description = "Standalone Nix-wrapped Neovim 0.13 configuration";
         };
       });
-      # }}}
     };
 }
-
-# vim: fdm=marker fdl=0
