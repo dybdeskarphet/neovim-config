@@ -23,6 +23,6 @@ Point Neovim's config path at this directory and supply the required packages on
 - `plugin/` – Small, single-purpose files ordered by numeric prefix (`1x` core/ui2, `2x` keymaps, `3x` mini.nvim, `4x` external plugins).
 - `lsp/` – Native `vim.lsp.config` server definitions.
 - `after/ftplugin/` – Filetype-specific settings and plugin setup.
-- `nix/` – Configurable Nix options, package builder, NixOS/Home Manager modules, and Mermaid Pandoc filter.
+- `pandoc/` – Pandoc metadata and Mermaid filter used by `md-pdf.nvim`.
 - `snippets/` – User-defined snippets.
 - `spell/` – Spell files.

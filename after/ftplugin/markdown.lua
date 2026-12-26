@@ -2,28 +2,25 @@ if not vim.g._markdown_plugins_loaded then
 	vim.g._markdown_plugins_loaded = true
 
 	-- md-pdf.nvim {{{
-	local pandoc_args = {}
-	if Config.opts.pandoc.typst_metadata ~= "" then
-		vim.list_extend(pandoc_args, { "--metadata-file", Config.opts.pandoc.typst_metadata })
-	end
-	if Config.opts.pandoc.mermaid_filter ~= "" then
-		vim.list_extend(pandoc_args, { "--lua-filter", Config.opts.pandoc.mermaid_filter })
-	end
-
 	require("md-pdf").setup({
 		pdf_engine = "typst",
 		margins = "2cm",
 		toc = true,
-		pandoc_user_args = pandoc_args,
+		pandoc_user_args = {
+			"--metadata-file",
+			vim.api.nvim_get_runtime_file("pandoc/typst.yaml", false)[1] or "",
+			"--lua-filter",
+			vim.api.nvim_get_runtime_file("pandoc/mermaid.lua", false)[1] or "",
+		},
 		preview_cmd = function()
-			return Config.opts.pdf_viewer
+			return "zathura"
 		end,
 	})
 	-- }}}
 
 	-- live-preview.nvim {{{
 	require("livepreview.config").set({
-		browser = Config.opts.browser,
+		browser = "brave --new-window",
 		picker = "mini.pick",
 		sync_scroll = true,
 	})

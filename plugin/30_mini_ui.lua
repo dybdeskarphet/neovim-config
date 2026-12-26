@@ -8,7 +8,12 @@ starter.setup({
 		starter.sections.recent_files(10, true, true),
 	},
 
-	header = Config.opts.ascii_header,
+	header = [[                            ▄
+    █     ▄▄█   ▄▀█▄       ▄▀              ▄█
+█   █  ▄▄▀  ▀  █▀ █ ▀▄ █   █   ▀█▀▀   █▄  ▄▀█
+█▀▄  █   █▀  █ █     █  █ ▄▀    █     █ ▀█  █
+▀  ▀▄█ ▄█▄▄▀▀▀  ▀▄▄▄▀    ▀█   ▄▄█▀▀▀▀  █   █
+     ▀                    ▀            ▀]],
 	footer = [[]],
 	content_hooks = {
 		starter.gen_hook.indexing("all", { "Builtin actions" }),
@@ -20,11 +25,10 @@ starter.setup({
 -- }}}
 
 -- mini.tabline {{{
-local nf = Config.opts.nerd_font
 require("mini.tabline").setup({
-	show_icons = nf,
+	show_icons = true,
 	format = function(buf_id, label)
-		local suffix = vim.bo[buf_id].modified and (nf and " " or "* ") or " "
+		local suffix = vim.bo[buf_id].modified and " " or " "
 		local prefix = buf_id == vim.api.nvim_get_current_buf() and "▎" or "▏"
 		return prefix .. MiniTabline.default_format(buf_id, label) .. suffix
 	end,
@@ -34,10 +38,10 @@ require("mini.tabline").setup({
 
 -- mini.statusline {{{
 local diag_signs = {
-	HINT = "%#DiagnosticHint#" .. (nf and "󰌶 " or "H "),
-	ERROR = "%#DiagnosticError#" .. (nf and "󰅚 " or "E "),
-	INFO = "%#DiagnosticInfo#" .. (nf and " " or "I "),
-	WARN = "%#DiagnosticWarn#" .. (nf and "󰀪 " or "W "),
+	HINT = "%#DiagnosticHint#󰌶 ",
+	ERROR = "%#DiagnosticError#󰅚 ",
+	INFO = "%#DiagnosticInfo# ",
+	WARN = "%#DiagnosticWarn#󰀪 ",
 }
 
 local active_statusline_content = function()

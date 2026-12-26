@@ -34,7 +34,7 @@ vim.opt.autoread = true
 -- }}}
 
 -- Spellcheck {{{
-vim.opt.spelllang = Config.opts.locale.spelllang
+vim.opt.spelllang = "tr"
 -- }}}
 
 -- Search {{{
@@ -69,16 +69,15 @@ vim.g.no_plugin_maps = true
 
 -- Diagnostics {{{
 local diag = vim.diagnostic
-local nf = Config.opts.nerd_font
 diag.config({
 	underline = { severity = { min = diag.severity.WARN } },
 	virtual_text = { severity = { min = diag.severity.ERROR } },
 	signs = {
 		text = {
-			[diag.severity.HINT] = nf and "󰌶" or "H",
-			[diag.severity.ERROR] = nf and "󰅚" or "E",
-			[diag.severity.INFO] = nf and "" or "I",
-			[diag.severity.WARN] = nf and "󰀪" or "W",
+			[diag.severity.HINT] = "󰌶",
+			[diag.severity.ERROR] = "󰅚",
+			[diag.severity.INFO] = "",
+			[diag.severity.WARN] = "󰀪",
 		},
 	},
 })

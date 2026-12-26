@@ -1,42 +1,4 @@
 Config.later(function()
-	local sources = {
-		default = { "snippets", "lsp", "path", "buffer", "env" },
-		per_filetype = {},
-		providers = {
-			env = {
-				name = "Env",
-				module = "blink-cmp-env",
-				opts = {
-					show_braces = false,
-					show_documentation_window = true,
-				},
-				should_show_items = function()
-					return vim.tbl_contains({ "sh", "fish" }, vim.bo.filetype)
-				end,
-			},
-			snippets = {
-				opts = {
-					friendly_snippets = true,
-					extended_filetypes = {
-						markdown = { "jekyll" },
-						sh = { "shelldoc" },
-						php = { "phpdoc" },
-						cpp = { "unreal" },
-					},
-				},
-			},
-		},
-	}
-
-	if Config.ai_enabled() then
-		sources.per_filetype.codecompanion = { "codecompanion" }
-		sources.providers.codecompanion = {
-			name = "CodeCompanion",
-			module = "codecompanion.providers.completion.blink",
-			enabled = true,
-		}
-	end
-
 	require("blink.cmp").setup({
 		-- Keymap {{{
 		keymap = {
@@ -52,12 +14,46 @@ Config.later(function()
 		-- }}}
 
 		-- Sources {{{
-		sources = sources,
+		sources = {
+			default = { "snippets", "lsp", "path", "buffer", "env" },
+			per_filetype = {
+				codecompanion = { "codecompanion" },
+			},
+			providers = {
+				codecompanion = {
+					name = "CodeCompanion",
+					module = "codecompanion.providers.completion.blink",
+					enabled = true,
+				},
+				env = {
+					name = "Env",
+					module = "blink-cmp-env",
+					opts = {
+						show_braces = false,
+						show_documentation_window = true,
+					},
+					should_show_items = function()
+						return vim.tbl_contains({ "sh", "fish" }, vim.bo.filetype)
+					end,
+				},
+				snippets = {
+					opts = {
+						friendly_snippets = true,
+						extended_filetypes = {
+							markdown = { "jekyll" },
+							sh = { "shelldoc" },
+							php = { "phpdoc" },
+							cpp = { "unreal" },
+						},
+					},
+				},
+			},
+		},
 		-- }}}
 
 		-- Fuzzy & appearance {{{
 		fuzzy = { implementation = "prefer_rust_with_warning" },
-		appearance = { nerd_font_variant = Config.opts.nerd_font and "mono" or "normal" },
+		appearance = { nerd_font_variant = "mono" },
 		-- }}}
 
 		-- Completion {{{

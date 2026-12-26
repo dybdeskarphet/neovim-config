@@ -4,7 +4,7 @@ Config.later(function()
 		window = {
 			config = nil,
 			prompt_caret = "▏",
-			prompt_prefix = Config.opts.nerd_font and " " or "> ",
+			prompt_prefix = " ",
 		},
 		mappings = {
 			send_to_qflist = {
