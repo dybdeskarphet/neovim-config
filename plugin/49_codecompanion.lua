@@ -76,7 +76,7 @@ Config.later(function()
 		-- Display {{{
 		display = {
 			diff = {
-				provider = "mini_diff",
+				threshold_for_chat = 0,
 			},
 		},
 		-- }}}
