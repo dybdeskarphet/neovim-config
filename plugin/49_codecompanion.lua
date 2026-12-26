@@ -19,6 +19,10 @@ Config.later(function()
 						defaults = {
 							mcpServers = {},
 							timeout = 20000,
+							session_config_options = {
+								model = "gemini-helium",
+								thought_level = "high",
+							},
 						},
 						parameters = {
 							protocolVersion = 1,
